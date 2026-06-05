@@ -1,0 +1,356 @@
+[
+  {
+    "id": "Q-SEC-L3-01",
+    "doelId": "SEC-L3-01",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze Java database-configuratie die een ernstig risico vormt voor credential leakage (secrets in code):",
+    "text": "public class DbConfig {\n    private static final String DB_URL = \"jdbc:mysql://localhost:3306/prod_db\";\n    private static final String DB_USER = \"db_admin\";\n    [private static final String DB_PASS = \"SuperSecretPassword123!\"];\n    \n    public Connection connect() {\n        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);\n    }\n}",
+    "correct": [
+      "private static final String DB_PASS = \"SuperSecretPassword123!\""
+    ],
+    "uitleg": "Het hardcoderen van wachtwoorden of API-sleutels in de broncode leidt tot lekken zodra de code wordt opgeslagen in versiebeheer (zoals GitHub). Laad geheimen altijd in via omgevingsvariabelen (System.getenv('DB_PASS')) of een beveiligde secrets vault."
+  },
+  {
+    "id": "Q-SEC-L3-02",
+    "doelId": "SEC-L3-02",
+    "type": "bronnenonderzoek",
+    "bron_type": "tekst",
+    "bron_content": "HTTP/1.1 200 OK\nAccess-Control-Allow-Origin: *\nAccess-Control-Allow-Credentials: true\nAccess-Control-Allow-Methods: GET, POST, OPTIONS",
+    "vraag": "Analyseer de bovenstaande HTTP-responskoppen. Waarom is deze CORS-configuratie volgens OWASP extreem onveilig?",
+    "opties": [
+      "Omdat er geen Access-Control-Max-Age header is gedefinieerd.",
+      "Omdat de wildcard '*' voor origin is gecombineerd met Allow-Credentials: true, waardoor willekeurige websites namens ingelogde gebruikers API-verzoeken kunnen doen en antwoorden kunnen uitlezen.",
+      "Omdat de OPTIONS methode is toegestaan, wat pre-flight verzoeken blokkeert.",
+      "Omdat het protocol HTTP/1.1 gebruikt in plaats van HTTP/2."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L3-03",
+    "doelId": "SEC-L3-03",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen in de juiste chronologische volgorde (van invoer tot verzoek) om Server-Side Request Forgery (SSRF) effectief te voorkomen:",
+    "items": [
+      "Ontvang de doel-URL vanuit de invoer van de gebruiker.",
+      "Parseer de URL en extraheer de host/het domein en het poortnummer.",
+      "Valideer het IP-adres (DNS-resolutie) en controleer of dit niet naar interne netwerkreeksen verwijst (zoals 127.0.0.1 of 10.0.0.0/8).",
+      "Voer het HTTP-verzoek uitsluitend uit als de host en IP-validatie succesvol zijn doorstaan."
+    ]
+  },
+  {
+    "id": "Q-SEC-L3-04",
+    "doelId": "SEC-L3-04",
+    "type": "bronnenonderzoek",
+    "bron_type": "tekst",
+    "bron_content": "Header: {\n  \"alg\": \"none\",\n  \"typ\": \"JWT\"\n}\nPayload: {\n  \"user\": \"admin\",\n  \"role\": \"superuser\"\n}\nSignature: [Leeg / Geen handtekening]",
+    "vraag": "Een REST-API ontvangt het bovenstaande JSON Web Token (JWT). Wat is het risico als de library dit token accepteert?",
+    "opties": [
+      "Het token verloopt te snel waardoor de gebruiker ongewenst uitlogt.",
+      "De 'none' algorithm kwetsbaarheid staat een aanvaller toe om de payload aan te passen (bijv. 'user' veranderen naar 'admin') en de handtekening simpelweg weg te laten, waarna de server dit als geldig accepteert.",
+      "Het token is niet leesbaar omdat het niet correct is versleuteld.",
+      "Er is geen risico; dit is de standaardmanier waarop JWT's werken."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L3-05",
+    "doelId": "SEC-L3-05",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen voor een veilige cryptografische sleutelrotatie in de juiste chronologische volgorde (ASVS conform):",
+    "items": [
+      "Genereer een nieuwe cryptografische sleutel met een sterke CSPRNG.",
+      "Configureer de applicatie zodat deze de nieuwe sleutel gebruikt voor het versleutelen van nieuwe data, maar de oude sleutel behoudt voor ontcijfering.",
+      "Ontcijfer stapsgewijs de bestaande historische data met de oude sleutel en herversleutel deze met de nieuwe sleutel.",
+      "Trek de oude sleutel definitief in (deprecate & destroy) zodra alle data succesvol is herversleuteld."
+    ]
+  },
+  {
+    "id": "Q-SEC-L3-06",
+    "doelId": "SEC-L3-06",
+    "type": "bronnenonderzoek",
+    "bron_type": "tekst",
+    "bron_content": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://trusted-cdn.com; object-src 'none';",
+    "vraag": "Analyseer deze Content Security Policy (CSP) header. Waarom is deze policy volgens de OWASP richtlijnen nog steeds kwetsbaar voor XSS?",
+    "opties": [
+      "Omdat 'object-src' op 'none' staat.",
+      "Vanwege de aanwezigheid van 'unsafe-inline' in script-src, waardoor aanvallers inline scripts (zoals <script>alert(1)</script>) in de pagina kunnen injecteren en uitvoeren.",
+      "Omdat HTTPS CDN's niet zijn toegestaan in default-src.",
+      "Omdat er geen wildcard '*' in default-src staat."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L3-07",
+    "doelId": "SEC-L3-07",
+    "type": "detective",
+    "vraag": "Klik op de regel in dit Java-bestand die een zwakke pseudorandomgenerator (PRNG) gebruikt voor het genereren van een reset token:",
+    "text": "public class TokenService {\n    public String generateResetToken() {\n        [Random rand = new Random();]\n        int tokenVal = rand.nextInt(999999);\n        return String.format(\"%06d\", tokenVal);\n    }\n}",
+    "correct": [
+      "Random rand = new Random();"
+    ],
+    "uitleg": "Java's java.util.Random is een deterministische pseudorandomgenerator die gebaseerd is op een lineaire congruentieformule. Een aanvaller die een paar opeenvolgende tokens observeert, kan de interne staat voorspellen en toekomstige tokens raden. Gebruik altijd java.security.SecureRandom voor beveiligingsgevoelige tokens."
+  },
+  {
+    "id": "Q-SEC-L3-08",
+    "doelId": "SEC-L3-08",
+    "type": "tijdlijn",
+    "vraag": "Zet de fasen van het Incident Response-proces in de juiste volgorde (volgens OWASP / NIST):",
+    "items": [
+      "Voorbereiding (Preparation): Beleid, training en incident response tools inrichten.",
+      "Detectie en Analyse (Detection & Analysis): Identificeren van verdacht gedrag en inbreuken.",
+      "Inperking en Uitbanning (Containment & Eradication): De impact beperken en de dreiging direct verwijderen.",
+      "Herstel en Evaluatie (Recovery & Lessons Learned): Systemen herstellen en zwakke punten analyseren."
+    ]
+  },
+  {
+    "id": "Q-SEC-L3-09",
+    "doelId": "SEC-L3-09",
+    "type": "bronnenonderzoek",
+    "bron_type": "tekst",
+    "bron_content": "<samlp:Response>\n  <saml:Assertion ID=\"_123\">\n    <saml:Subject><saml:NameID>attacker@evil.com</saml:NameID></saml:Subject>\n  </saml:Assertion>\n  <ds:Signature>\n    <!-- Handtekening getekend voor Assertion _123 -->\n  </ds:Signature>\n</samlp:Response>\n<!-- Gekopieerde legitieme Assertion ingevoegd buiten het getekende element -->",
+    "vraag": "Dit XML fragment beschrijft een SAML single sign-on response. Wat is het beveiligingsrisico van XML Signature Wrapping (XSW) hier?",
+    "opties": [
+      "Dat de XML parser crasht door een oneindige XML Bomb (Billion Laughs aanval).",
+      "Dat de SAML validator de handtekening van de legitieme assertion verifieert, maar dat de applicatie de gebruikersnaam (NameID) uit de niet-ondertekende, gemanipuleerde assertion van de aanvaller haalt en inlogt.",
+      "Dat de SSO service geen HTTPS/TLS gebruikt voor de SAML-berichten.",
+      "Dat de handtekening te lang is om te valideren door de parser."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L3-10",
+    "doelId": "SEC-L3-10",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen in de juiste volgorde om threat modeling (zoals STRIDE) uit te voeren tijdens het Secure SDLC-ontwerp:",
+    "items": [
+      "Breng de applicatie-architectuur in kaart via een Data Flow Diagram (DFD).",
+      "Identificeer mogelijke dreigingen aan de hand van een raamwerk (zoals STRIDE voor spoofing, tampering, etc.).",
+      "Bepaal de geschikte mitigatiestrategieën (zoals encryptie, validatie of logging).",
+      "Valideer of de gedefinieerde mitigaties correct zijn geïmplementeerd en de risico's afdoende zijn afgedekt."
+    ]
+  },
+  {
+    "id": "Q-SEC-L3-01b",
+    "doelId": "SEC-L3-01",
+    "type": "meerkeuze",
+    "vraag": "Wat is het belangrijkste voordeel van het gebruik van een dedicated Secrets Vault (zoals Azure Key Vault of HashiCorp Vault) boven lokale .env bestanden?",
+    "opties": [
+      "Het maakt de applicatie sneller bij het opstarten.",
+      "Het ondersteunt gecentraliseerd beheer, audit logging en automatische rotatie van cryptografische sleutels en wachtwoorden zonder code deploys.",
+      "Het elimineert de noodzaak om wachtwoorden te hashen.",
+      "Er is geen functioneel verschil; beide slaan geheimen op in platte tekst."
+    ],
+    "correct": 1,
+    "uitleg": "Hoewel .env bestanden voorkomen dat geheimen in git belanden, bieden ze geen actieve rotatie, audit trails of encryptie. Secrets Vaults beschermen geheimen centraal, loggen de toegang en maken rotatie mogelijk zonder applicatie-herstarts."
+  },
+  {
+    "id": "Q-SEC-L3-03b",
+    "doelId": "SEC-L3-03",
+    "type": "meerkeuze",
+    "vraag": "Hoe werkt een DNS Rebinding aanval om SSRF-beveiligingen (zoals IP-blacklisting) te omzeilen?",
+    "opties": [
+      "Door de HTTP-verzoeken rechtstreeks naar het IP-adres te sturen zonder DNS te gebruiken.",
+      "De aanvaller configureert een DNS-server die bij de eerste resolutie (validatie) een veilig extern IP teruggeeft, en bij de tweede resolutie (de daadwerkelijke fetch) een lokaal IP-adres (bijv. 127.0.0.1).",
+      "Door het DNS-verzoek te versleutelen met een zwakke HTTPS-sleutel.",
+      "Door de DNS-cache van de client-side browser te corrumperen."
+    ],
+    "correct": 1,
+    "uitleg": "DNS Rebinding misbruikt het verschil in tijd tussen de IP-validatiestap en de uiteindelijke HTTP-aanroep (een Time-Of-Check to Time-Of-Use kwetsbaarheid). Door een zeer lage TTL (Time-To-Live) op te geven, dwingt de DNS-server de applicatie om opnieuw te resolven naar een intern IP."
+  },
+  {
+    "id": "Q-SEC-L3-07b",
+    "doelId": "SEC-L3-07",
+    "type": "meerkeuze",
+    "vraag": "Waarom is java.util.Random ongeschikt voor het genereren van cryptografische tokens zoals sessie-IDs?",
+    "opties": [
+      "Omdat het te veel geheugen verbruikt op de server.",
+      "Het gebruikt een Linear Congruential Generator (LCG) waarvan de interne status na het observeren van een beperkt aantal willekeurige getallen volledig kan worden gereclusterd en voorspeld.",
+      "Omdat het alleen negatieve getallen genereert.",
+      "Omdat het trager is dan java.security.SecureRandom."
+    ],
+    "correct": 1,
+    "uitleg": "Zwakke PRNGs zoals java.util.Random gebruiken een deterministische wiskundige formule (LCG) die niet cryptografisch veilig is. Een aanvaller kan toekomstige waarden eenvoudig berekenen. Gebruik altijd java.security.SecureRandom (CSPRNG), dat entropy uit het besturingssysteem haalt."
+  },
+  {
+    "id": "Q-SEC-L3-02b",
+    "doelId": "SEC-L3-02",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze Express CORS-configuratie die kwetsbaar is omdat deze dynamisch elke inkomende origin reflecteert en credentials toestaat:",
+    "text": "app.use((req, res, next) => {\n    [res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');]\n    res.setHeader('Access-Control-Allow-Credentials', 'true');\n    next();\n});",
+    "correct": [
+      "res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');"
+    ],
+    "uitleg": "Het dynamisch reflecteren van de Origin header uit het verzoek in Access-Control-Allow-Origin (in combinatie met Allow-Credentials: true) omzeilt effectief de CORS-beveiliging en stelt elke externe site in staat om namens ingelogde gebruikers API-data te lezen."
+  },
+  {
+    "id": "Q-SEC-L3-06b",
+    "doelId": "SEC-L3-06",
+    "type": "bronnenonderzoek",
+    "bron_type": "tekst",
+    "bron_content": "Header: Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' https://apis.google.com;",
+    "vraag": "Analyseer deze Content Security Policy (CSP) header. Waarom is de aanwezigheid van 'unsafe-eval' hier volgens OWASP onveilig?",
+    "opties": [
+      "Omdat het Google APIs toestaat om scripts in te laden.",
+      "Omdat het toestaat dat Javascript-functies zoals eval(), setTimeout() of new Function() met strings worden uitgevoerd. Als een aanvaller invoer kan injecteren, kan hij deze CSP omzeilen om code uit te voeren.",
+      "Omdat het het laden van stylesheets blokkeert.",
+      "Omdat er geen poortnummer is gespecificeerd voor de CDN."
+    ],
+    "correct": 1,
+    "uitleg": "'unsafe-eval' schakelt browserbeveiligingen uit die dynamische codegeneratie uit strings blokkeren. Als er een XSS-lek in de code zit, kan een aanvaller hiermee alsnog willekeurige code uitvoeren, zelfs als inline-scripts geblokkeert zijn."
+  },
+  {
+    "id": "Q-SEC-L3-09b",
+    "doelId": "SEC-L3-09",
+    "type": "bronnenonderzoek",
+    "bron_type": "tekst",
+    "bron_content": "SAML assertion configuration snippet:\n<saml:Assertion xmlns:saml=\"urn:oasis:names:tc:SAML:2.0:assertion\">\n  <saml:Issuer>https://idp.local</saml:Issuer>\n  <saml:Subject>\n    <saml:NameID>user@company.com</saml:NameID>\n  </saml:Subject>\n  <!-- Geen Signature tag binnen de Assertion, alleen op Response niveau -->\n</saml:Assertion>",
+    "vraag": "Waarom is deze SAML-configuratie (alleen ondertekenen op Response-niveau in plaats van Assertion-niveau) kwetsbaar voor Signature Wrapping (XSW)?",
+    "opties": [
+      "Omdat de assertion niet gecodeerd is met HTTPS.",
+      "Een aanvaller kan de getekende Response-omgeving kopiëren en hergebruiken, maar de Assertion vervangen door een ongetekende, gemanipuleerde Assertion (bijv. met een andere NameID) omdat de validator alleen controleert of de Response getekend is.",
+      "Omdat SAML 2.0 standaard onveilig is.",
+      "Omdat NameID geen geldig e-mailadres bevat."
+    ],
+    "correct": 1,
+    "uitleg": "Bij XML Signature Wrapping (XSW) verplaatst de aanvaller het originele ondertekende element naar een andere plek in het XML-document en plaatst een gemanipuleerd element op de plek die de applicatie daadwerkelijk uitleest. Om dit te voorkomen, moeten Assertions altijd expliciet zelf ondertekend en gevalideerd worden."
+  },
+  {
+    "id": "Q-SEC-L3-04b",
+    "doelId": "SEC-L3-04",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen for de cryptografische verificatie van een RS256 getekend JWT in de juiste chronologische volgorde:",
+    "items": [
+      "Extraheer de header van het token en haal de sleutel-ID (kid claim) op.",
+      "Haal de publieke sleutelset (JWKS) op van het geautoriseerde identity provider endpoint.",
+      "Selecteer de juiste publieke sleutel op basis van de sleutel-ID en verifieer de cryptografische handtekening van het token.",
+      "Controleer of de verloopdatum (exp claim) in de toekomst ligt en valideer de issuer (iss claim)."
+    ]
+  },
+  {
+    "id": "Q-SEC-L3-08b",
+    "doelId": "SEC-L3-08",
+    "type": "tijdlijn",
+    "vraag": "Zet de fasen van het Incident Response-proces (NIST SP 800-61 conform) in de juiste chronologische volgorde:",
+    "items": [
+      "Voorbereiding (Preparation): Opstellen van plannen, teams trainen en tools inrichten.",
+      "Detectie en Analyse (Detection): Monitoren van systemen en analyseren van alerts om incidenten te identificeren.",
+      "Inperking (Containment): De impact van de inbreuk minimaliseren (bijv. servers isoleren).",
+      "Uitbanning (Eradication): Het verwijderen van de oorzaak (bijv. malware wissen of accounts blokkeren).",
+      "Herstel en Evaluatie (Recovery & Lessons Learned): Systemen terug in productie nemen en het incident evalueren."
+    ]
+  },
+  {
+    "id": "Q-SEC-L3-10b",
+    "doelId": "SEC-L3-10",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen om threat modeling (STRIDE) uit te voeren tijdens de ontwerpfase in de juiste chronologische volgorde:",
+    "items": [
+      "Maak een Data Flow Diagram (DFD) van de applicatie om processen, datastores en grenzen in kaart te brengen.",
+      "Analyseer elk element in de DFD tegen het STRIDE-raamwerk om dreigingen (zoals spoofing of tampering) te identificeren.",
+      "Ontwerp en implementeer de benodigde mitigatiemaatregelen (bijv. toevoegen van authenticatie of logging).",
+      "Valideer en test of de mitigaties correct werken en of er resterende risico's zijn."
+    ]
+  },
+  {
+    "id": "Q-SEC-L3-11",
+    "doelId": "SEC-L3-11",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen van de OAuth 2.1 Authorization Code Flow met PKCE (Proof Key for Code Exchange) in de juiste chronologische volgorde:",
+    "items": [
+      "De client genereert een geheime 'code_verifier' en berekent de hash daarvan als 'code_challenge'.",
+      "De client start de flow door de gebruiker naar de authorization server te leiden met de 'code_challenge' en 'code_challenge_method=S256'.",
+      "Na inloggen en goedkeuring retourneert de authorization server een eenmalige, kortdurende 'authorization_code' via de redirect URI.",
+      "De client stuurt de 'authorization_code' samen met de originele, platte 'code_verifier' in een POST-verzoek naar het token endpoint.",
+      "De authorization server hasht de ontvangen 'code_verifier' en vergelijkt deze met de eerdere 'code_challenge'; bij een match worden de tokens geretourneerd."
+    ]
+  },
+  {
+    "id": "Q-SEC-L3-11b",
+    "doelId": "SEC-L3-11",
+    "type": "detective",
+    "vraag": "In OAuth 2.1 zijn de Implicit grant en Password grant verbannen. Klik op de specifieke regel in deze Node.js / Passport.js OAuth client configuratie die in strijd is met deze standaard:",
+    "text": "const oauthConfig = {\n    issuer: 'https://auth.company.com',\n    clientId: 'secure-client-app',\n    responseTypes: ['code'],\n    [grantTypes: ['implicit', 'authorization_code'],]\n    redirectUris: ['https://app.example.com/callback']\n};",
+    "correct": [
+      "grantTypes: ['implicit', 'authorization_code'],"
+    ],
+    "uitleg": "OAuth 2.1 verbiedt het gebruik van de Implicit grant flow (response_type=token) en de Resource Owner Password Credentials grant (wachtwoorden direct naar client) vanwege ernstige veiligheidsrisico's. Clients moeten uitsluitend de Authorization Code Flow met PKCE gebruiken."
+  },
+  {
+    "id": "Q-SEC-L3-11c",
+    "doelId": "SEC-L3-11",
+    "type": "tijdlijn",
+    "vraag": "Bij Refresh Token Rotation (verplicht voor public clients in OAuth 2.1) wordt diefstal van tokens direct gedetecteerd. Zet de stappen van dit beveiligingsscenario in de juiste volgorde:",
+    "items": [
+      "De client stuurt het huidige Refresh Token (RT_1) naar de authorization server om een nieuw token-paar aan te vragen.",
+      "De server valideert RT_1, markeert deze direct als gebruikt (invalideert deze) en stuurt een nieuw paar (RT_2 + AT_2) terug.",
+      "Een aanvaller steelt het oude, reeds gebruikte RT_1 (bijv. via XSS/cache) en probeert dit later in te dienen bij de server.",
+      "De authorization server detecteert dat RT_1 een al eerder gebruikt en ongeldig token is.",
+      "De server trekt onmiddellijk de gehele actieve token-familie in, waardoor zowel de legitieme gebruiker als de aanvaller direct worden uitgelogd."
+    ]
+  },
+  {
+    "id": "Q-SEC-L3-11d",
+    "doelId": "SEC-L3-11",
+    "type": "detective",
+    "vraag": "In OAuth 2.1 is PKCE verplicht. Bij het gebruik van PKCE moet de cryptografische SHA-256 methode ('S256') gebruikt worden. De methode 'plain' is kwetsbaar en daarom verboden. Klik op de regel die deze kwetsbaarheid introduceert:",
+    "text": "async function initiateOAuthFlow() {\n    const verifier = generateCodeVerifier();\n    const challenge = calculateChallenge(verifier);\n    \n    const params = {\n        client_id: 'spa-client-01',\n        redirect_uri: 'https://my-app.com/callback',\n        code_challenge: challenge,\n        [code_challenge_method: 'plain',]\n        state: generateSecureState()\n    };\n    redirectToAuthServer(params);\n}",
+    "correct": [
+      "code_challenge_method: 'plain',"
+    ],
+    "uitleg": "Het gebruik van code_challenge_method: 'plain' betekent dat de authorization server de code_challenge vergelijkt zonder hashing. Hierdoor kan een aanvaller die de code_challenge onderschept de originele verifier achterhalen. Gebruik altijd 'S256'!"
+  },
+  {
+    "id": "Q-SEC-L3-12",
+    "doelId": "SEC-L3-12",
+    "type": "meerkeuze",
+    "vraag": "Waarom is het zelf ontwerpen van een 'geheim' cryptografisch algoritme (Security through Obscurity) nagenoeg altijd onveilig vergeleken met publieke standaarden zoals AES?",
+    "opties": [
+      "Omdat openbare standaarden sneller compileren in moderne browsers.",
+      "Omdat openbare standaarden onderworpen zijn aan jarenlange, intensieve en wereldwijde cryptanalyse door academici en security experts, terwijl custom algoritmen bijna altijd verborgen wiskundige of implementatiefouten bevatten.",
+      "Omdat de wet het gebruik van eigen cryptografie verbiedt.",
+      "Omdat custom algoritmen uitsluitend werken op Linux-servers."
+    ],
+    "correct": 1,
+    "uitleg": "Het principe van Kerckhoffs stelt dat een cryptografisch systeem veilig moet zijn, zelfs als alles over het systeem (inclusief het algoritme) bekend is, zolang de sleutel maar geheim blijft. Publieke algoritmen zoals AES of ChaCha20 zijn extreem zwaar getest. Custom encryptie mist deze controle en is vaak in no-time te kraken."
+  },
+  {
+    "id": "Q-SEC-L3-12b",
+    "doelId": "SEC-L3-12",
+    "type": "bronnenonderzoek",
+    "bron_type": "tekst",
+    "bron_content": "ONTWERPVOORSTEL: LICHTGEWICHT API TOKEN ENCRYPTIE\nOm de overhead van zware AES-GCM bibliotheken te vermijden en de latency met 40% te verlagen, stellen we voor om API tokens te versleutelen met een op maat gemaakt algoritme.\nWe genereren een dynamische sleutel op basis van de timestamp van het verzoek, en passen een herhalende XOR-bewerking toe op de payload gecombineerd met een modulo-verschuiving op de ASCII-waarden.\nOmdat het algoritme nergens gedocumenteerd staat en de sleutel elke seconde wijzigt, is dit onmogelijk te kraken door aanvallers (Security by Obscurity).",
+    "vraag": "Je beoordeelt dit architectuurontwerp voor de beveiliging van API-tokens. Waarom is dit voorstel vanuit security-oogpunt een ernstige en gevaarlijke fout?",
+    "opties": [
+      "Het voorstel is correct en moet direct geïmplementeerd worden om latency te verlagen.",
+      "Het schendt het fundamentele principe 'Don't roll your own crypto'. Het custom XOR-algoritme is kwetsbaar voor wiskundige crypto-analyse (bekende plaintext aanvallen) en de timestamp-gebaseerde sleutelgenerator is zeer eenvoudig te voorspellen.",
+      "XOR-bewerkingen werken niet op ASCII-waarden, waardoor het token corrupt raakt.",
+      "Er moet een asymmetrische sleutel worden gebruikt in plaats van een symmetrische sleutel."
+    ],
+    "correct": 1,
+    "uitleg": "Het ontwerpen van eigen cryptografie is een klassieke valkuil. XOR en modulo-verschuivingen vormen samen een variant van het Vigenère-cijfer, dat wiskundig heel zwak is. Bovendien is een timestamp als sleutelbron voorspelbaar (weinig entropie). Gebruik altijd bewezen standaarden zoals AES-GCM of ChaCha20-Poly1305."
+  },
+  {
+    "id": "Q-SEC-L3-12c",
+    "doelId": "SEC-L3-12",
+    "type": "detective",
+    "vraag": "Klik op de specifieke regel in dit Python-fragment die een custom symmetrisch encryptie-algoritme (XOR-cipher) implementeert in plaats van een standaard cryptografische bibliotheek:",
+    "text": "def encrypt_sensitive_token(data):\n    # Custom lichtgewicht encryptie ontwikkeld voor onze API tokens\n    secret_key = \"COMPANY_SECURE_KEY\"\n    [cipher = \"\".join(chr(ord(c) ^ ord(secret_key[i % len(secret_key)])) for i, c in enumerate(data))]\n    return cipher.encode('utf-8').hex()",
+    "correct": [
+      "cipher = \"\".join(chr(ord(c) ^ ord(secret_key[i % len(secret_key)])) for i, c in enumerate(data))"
+    ],
+    "uitleg": "Het handmatig implementeren van een XOR-loop met een herhalende sleutel creëert een extreem kwetsbare Vigenère-cipher. Aanvallers kunnen door het analyseren van een aantal gecodeerde tokens heel eenvoudig de sleutel achterhalen. Gebruik altijd cryptografie-bibliotheken (zoals Python's cryptography library met AES-GCM)."
+  },
+  {
+    "id": "Q-SEC-L3-12d",
+    "doelId": "SEC-L3-12",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen voor het opzetten van een correct en veilig cryptografisch ontwerp in de Software Development Life Cycle (SDLC) in de juiste volgorde:",
+    "items": [
+      "Identificeer de specifieke beveiligingsbehoefte (bijv. vertrouwelijkheid of integriteit van data).",
+      "Kies een publiekelijk geaccepteerd, gestandaardiseerd algoritme (bijv. AES-GCM of SHA-256) uit een betrouwbare runtime-bibliotheek.",
+      "Ontwerp en implementeer de methodiek voor sleutelbeheer (bijv. opslag van sleutels in een dedicated Secrets Vault of HSM).",
+      "Voer een peer review en threat modeling sessie uit op het integratie-ontwerp van de applicatie.",
+      "Laat een onafhankelijke penetratietest of code audit uitvoeren om de daadwerkelijke cryptografische implementatie te verifiëren."
+    ]
+  }
+]

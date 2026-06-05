@@ -1,0 +1,122 @@
+[
+  {
+    "id": "LLM-L1-01",
+    "niveau": "L1",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Prompt Injection Concepten",
+    "omschrijving": "De leerling begrijpt het concept van Direct en Indirect Prompt Injection en kan uitleggen hoe kwaadaardige invoer de systeem-prompt van een LLM kan omzeilen.",
+    "type": "declaratief",
+    "tags": ["prompt injection", "llm", "input validation"]
+  },
+  {
+    "id": "LLM-L1-02",
+    "niveau": "L1",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Insecure Output Handling",
+    "omschrijving": "De leerling kan uitleggen waarom de output van een LLM als onvertrouwd moet worden beschouwd en hoe blinde acceptatie kan leiden tot XSS of code execution.",
+    "type": "declaratief",
+    "tags": ["output handling", "llm", "xss"]
+  },
+  {
+    "id": "LLM-L1-03",
+    "niveau": "L1",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Sensitive Information Disclosure",
+    "omschrijving": "De leerling begrijpt hoe LLMs per ongeluk gevoelige gegevens, systeemprompts of API-keys kunnen lekken via interactie en weet hoe dit conceptueel te vermijden.",
+    "type": "declaratief",
+    "tags": ["data leakage", "llm", "privacy"]
+  },
+  {
+    "id": "LLM-L2-01",
+    "niveau": "L2",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Veilige LLM Output Sanitization",
+    "omschrijving": "De ontwikkelaar kan output-sanitization en HTML-encoding toepassen op model-antwoorden in JavaScript/TypeScript alvorens deze in de DOM te renderen.",
+    "type": "procedureel",
+    "tags": ["output handling", "xss", "javascript", "frontend"]
+  },
+  {
+    "id": "LLM-L2-02",
+    "niveau": "L2",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Voorkomen van Prompt Concatenatie",
+    "omschrijving": "De ontwikkelaar vermijdt het direct samenvoegen van gebruikersinvoer in systeem-prompts en maakt correct gebruik van API parameter structures (bijv. role roles).",
+    "type": "procedureel",
+    "tags": ["prompt injection", "python", "api design"]
+  },
+  {
+    "id": "LLM-L2-03",
+    "niveau": "L2",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Model Denial of Service Mitigatie",
+    "omschrijving": "De ontwikkelaar kan resource-uitputting (Model DoS) voorkomen door context-lengte restricties en rate-limiting te configureren op API verzoeken.",
+    "type": "procedureel",
+    "tags": ["denial of service", "rate limit", "configuration"]
+  },
+  {
+    "id": "LLM-L3-01",
+    "niveau": "L3",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Auditeren van Systeemprompts & Secrets",
+    "omschrijving": "De security engineer ontwerpt systeemprompts die geen geheimen bevatten en scheidt LLM-instructies strikt van gevoelige data-bronnen.",
+    "type": "procedureel",
+    "tags": ["prompt design", "secrets management", "security architecture"]
+  },
+  {
+    "id": "LLM-L3-02",
+    "niveau": "L3",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Excessive Agency & Tool Permissions",
+    "omschrijving": "De security engineer ontwerpt veilige machtigingsmodellen voor AI-agents (Excessive Agency) waarbij destructieve acties menselijke goedkeuring vereisen.",
+    "type": "procedureel",
+    "tags": ["excessive agency", "access control", "security design"]
+  },
+  {
+    "id": "LLM-L3-03",
+    "niveau": "L3",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Veilige Agent Tool Uitvoering",
+    "omschrijving": "De security engineer implementeert strikte schema-validatie en input-filtering op de argumenten die door LLM-agents aan externe tools worden doorgegeven.",
+    "type": "procedureel",
+    "tags": ["agent tools", "validation", "security design"]
+  },
+  {
+    "id": "LLM-L3-04",
+    "niveau": "L3",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "LLM Output Validatie Pipelines",
+    "omschrijving": "De security engineer configureert geautomatiseerde validatiestappen en guards (bijv. NeMo Guardrails) om LLM-antwoorden te controleren op injecties en onveilige inhoud.",
+    "type": "procedureel",
+    "tags": ["guardrails", "output validation", "python"]
+  },
+  {
+    "id": "LLM-L3-05",
+    "niveau": "L3",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Agentic Security: Excessive Agency & HITL",
+    "omschrijving": "De security engineer begrijpt de risico's van Excessive Agency en ontwerpt mechanismen voor Human-in-the-Loop (HITL) en Narrow Scoping om ongecontroleerde acties te voorkomen.",
+    "type": "procedureel",
+    "tags": ["agentic security", "excessive agency", "hitl", "security design"]
+  },
+  {
+    "id": "LLM-L3-06",
+    "niveau": "L3",
+    "vak": "llm",
+    "bron": "owasp_llm_top_10",
+    "titel": "Agentic Security: Tool Injection & Sandboxing",
+    "omschrijving": "De security engineer kan input-sanitization en procesisolatie toepassen op agent tools (skills) om sandbox-evasie en code-executie te voorkomen.",
+    "type": "procedureel",
+    "tags": ["agentic security", "tool injection", "sandboxing", "owasp agentic skills"]
+  }
+]

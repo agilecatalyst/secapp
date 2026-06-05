@@ -1,0 +1,295 @@
+[
+  {
+    "id": "Q-SEC-L1-01",
+    "doelId": "SEC-L1-01",
+    "type": "meerkeuze",
+    "vraag": "Wat is de fundamentele oorzaak van SQL Injection (SQLi) volgens OWASP?",
+    "opties": [
+      "Het gebruik van een te zwak database-wachtwoord.",
+      "Het direct samenvoegen (concatenatie) van ongevalideerde gebruikersinvoer in SQL-queries.",
+      "Het vergeten te indexeren van kolommen in een tabel.",
+      "Het openbaar maken van de databasepoort (standaard 3306/5432)."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L1-02",
+    "doelId": "SEC-L1-02",
+    "type": "meerkeuze",
+    "vraag": "Welk scenario beschrijft een autorisatiefout (Broken Access Control) in plaats van een authenticatiefout?",
+    "opties": [
+      "Een hacker raadt het zwakke wachtwoord '123456' van een gebruiker.",
+      "Een speler kan inloggen zonder een Two-Factor Authentication (2FA) code in te voeren.",
+      "Een ingelogde klant past het ID in de URL aan van '/invoice?id=101' naar '/invoice?id=102' en kan de factuur van een andere klant inzien.",
+      "Een website slaat wachtwoorden op in platte tekst in de database."
+    ],
+    "correct": 2
+  },
+  {
+    "id": "Q-SEC-L1-03",
+    "doelId": "SEC-L1-03",
+    "type": "meerkeuze",
+    "vraag": "Wat is het belangrijkste doel van Cross-Site Scripting (XSS) volgens OWASP?",
+    "opties": [
+      "Het platleggen van de webserver door te veel netwerkverkeer te sturen.",
+      "Het uitvoeren van kwaadaardige scripts in de browser van het slachtoffer om sessies te stelen of acties uit te voeren.",
+      "Het direct uitlezen van de database-tabellen van de applicatie.",
+      "Het omzeilen van de firewall van de webserver."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L1-04",
+    "doelId": "SEC-L1-04",
+    "type": "meerkeuze",
+    "vraag": "Wat houdt het 'Principle of Least Privilege' (Principe van de Minste Privilege) in?",
+    "opties": [
+      "Iedereen in een team krijgt dezelfde Administrator-rechten om verwarring te voorkomen.",
+      "Gebruikers en processen krijgen uitsluitend de minimale rechten die strikt noodzakelijk zijn om hun taak uit te voeren.",
+      "Wachtwoorden moeten zo kort mogelijk gehouden worden voor snellere invoer.",
+      "Alleen de minst ervaren ontwikkelaars hoeven hun code te laten reviewen."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L1-05",
+    "doelId": "SEC-L1-05",
+    "type": "meerkeuze",
+    "vraag": "Waarom is Multi-Factor Authentication (MFA) een kritieke beveiligingsmaatregel?",
+    "opties": [
+      "Het versnelt het inlogproces voor de gebruiker aanzienlijk.",
+      "Het zorgt ervoor dat wachtwoorden niet meer hoeven te worden gehashed in de database.",
+      "Het vereist meerdere onafhankelijke bewijzen van identiteit, waardoor het raden van enkel een wachtwoord niet meer voldoende is om in te breken.",
+      "Het versleutelt de netwerkverbinding tussen de browser en de server."
+    ],
+    "correct": 2
+  },
+  {
+    "id": "Q-SEC-L1-06",
+    "doelId": "SEC-L1-06",
+    "type": "meerkeuze",
+    "vraag": "Wat is het verschil tussen data encryptie 'in transit' en 'in rest'?",
+    "opties": [
+      "In transit beschermt data die via netwerken reist (zoals via HTTPS); in rest beschermt opgeslagen data (zoals op een harde schijf of database).",
+      "In transit beschermt data in databases; in rest beschermt cookies in de browser.",
+      "In transit is alleen verplicht voor banken; in rest is optioneel.",
+      "Er is geen verschil; beide termen betekenen exact hetzelfde."
+    ],
+    "correct": 0
+  },
+  {
+    "id": "Q-SEC-L1-07",
+    "doelId": "SEC-L1-07",
+    "type": "meerkeuze",
+    "vraag": "Welk scenario is een typisch voorbeeld van een 'Security Misconfiguration' (Beveiligingsmisconfiguratie)?",
+    "opties": [
+      "Een SQL query die direct parameters aan elkaar plakt met plus-tekens.",
+      "Een productie-applicatie die nog steeds standaardwachtwoorden (zoals admin/admin) of actieve debug-schermen bevat.",
+      "Een netwerkaanval die de databasepoort tijdelijk overbelast.",
+      "Een gebruiker die zijn wachtwoord vergeet en een reset aanvraagt."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L1-08",
+    "doelId": "SEC-L1-08",
+    "type": "meerkeuze",
+    "vraag": "Wat is het gevaar van het niet scannen van externe bibliotheken (bijv. npm packages) in je project?",
+    "opties": [
+      "De code compileert en start een stuk langzamer op.",
+      "Je introduceert mogelijk bekende kwetsbaarheden (CVEs) in je applicatie via code die door derden is geschreven.",
+      "Je database raakt sneller vol door grote library bestanden.",
+      "Zoekmachines zoals Google kunnen je website niet meer indexeren."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L1-09",
+    "doelId": "SEC-L1-09",
+    "type": "meerkeuze",
+    "vraag": "Wat is de kern van een 'Insecure Deserialization' (Onveilige Deserialisatie) kwetsbaarheid?",
+    "opties": [
+      "Wachtwoorden die onveilig zijn opgeslagen als MD5 hashes.",
+      "Het omzetten van onvertrouwde invoergegevens terug naar actieve code-objecten, wat kan leiden tot Remote Code Execution (RCE).",
+      "Het ontbreken van HTTPS op de inlogpagina van de applicatie.",
+      "Het mislukken van het parsen van een eenvoudige en valide JSON string."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L1-10",
+    "doelId": "SEC-L1-10",
+    "type": "meerkeuze",
+    "vraag": "Waarom is goede logging en monitoring essentieel bij een cyberaanval?",
+    "opties": [
+      "Om te voorkomen dat de website offline gaat tijdens de aanval.",
+      "Zonder logs is het onmogelijk om te detecteren dat er een inbreuk plaatsvindt, hoe de aanvallers zijn binnengekomen en welke data is gestolen.",
+      "Omdat het automatisch alle SQL-injections blokkeert op netwerkniveau.",
+      "Zodat de server automatisch sneller gaat draaien bij zwaar netwerkverkeer."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L1-01b",
+    "doelId": "SEC-L1-01",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze Node.js Express handler die onveilige dynamische evaluatie van gebruikersinvoer uitvoert:",
+    "text": "app.post('/calculate', (req, res) => {\n    const formula = req.body.formula;\n    [const result = eval(formula);]\n    res.send({ answer: result });\n});",
+    "correct": [
+      "const result = eval(formula);"
+    ],
+    "uitleg": "Het gebruik van JavaScript's eval() op niet-gesaniteerde invoer stelt een aanvaller in staat om willekeurige code uit te voeren in de context van de server (Remote Code Execution). Vermijd eval() ten alle tijden."
+  },
+  {
+    "id": "Q-SEC-L1-02b",
+    "doelId": "SEC-L1-02",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze client-side JavaScript code die een ernstig risico op credential leakage (hardcoded secrets) bevat:",
+    "text": "function performAuth() {\n    const endpoint = \"https://api.secapp.local/v1/auth\";\n    [const clientSecret = \"super_secret_api_token_abc123!\";]\n    return fetch(endpoint, { headers: { \"Authorization\": `Bearer ${clientSecret}` } });\n}",
+    "correct": [
+      "const clientSecret = \"super_secret_api_token_abc123!\";"
+    ],
+    "uitleg": "Secrets zoals API-tokens of wachtwoorden horen nooit in client-side code (JavaScript in de browser) thuis. Omdat de code openbaar naar de browser wordt gestuurd, kan iedereen de sleutel eenvoudig uitlezen via de broncode of developer tools."
+  },
+  {
+    "id": "Q-SEC-L1-03b",
+    "doelId": "SEC-L1-03",
+    "type": "detective",
+    "vraag": "Klik op de regel in dit JavaScript-fragment die kwetsbaar is voor Cross-Site Scripting (XSS) door het direct schrijven in de DOM:",
+    "text": "function showUserGreeting() {\n    const params = new URLSearchParams(window.location.search);\n    const username = params.get('user') || 'Gast';\n    [document.write(\"<h1>Welkom \" + username + \"!</h1>\");]\n}",
+    "correct": [
+      "document.write(\"<h1>Welkom \" + username + \"!</h1>\");"
+    ],
+    "uitleg": "Het gebruik van document.write() met niet-gecodeerde gebruikersinvoer laadt en voert direct alle scripts uit die in de URL-parameter worden meegegeven (zoals ?user=<script>alert(1)</script>). Gebruik veilige methoden zoals textContent."
+  },
+  {
+    "id": "Q-SEC-L1-07b",
+    "doelId": "SEC-L1-07",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze Python Flask-applicatie die debug-modus inschakelt voor productie-omgevingen:",
+    "text": "from flask import Flask\napp = Flask(__name__)\n\n@app.route('/')\ndef hello():\n    return \"Hello World!\"\n\nif __name__ == '__main__':\n    [app.run(debug=True, host='0.0.0.0')]",
+    "correct": [
+      "app.run(debug=True, host='0.0.0.0')"
+    ],
+    "uitleg": "De debug-modus in Flask (debug=True) activeert een interactieve debugger in de browser. Als er een fout optreedt, kan een bezoeker willekeurige Python-code uitvoeren op de server. Schakel debug-mode uit in productie."
+  },
+  {
+    "id": "Q-SEC-L1-09b",
+    "doelId": "SEC-L1-09",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze Java code die een parser aanmaakt zonder XXE restricties:",
+    "text": "public void parseXml(InputStream input) throws Exception {\n    [DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();]\n    DocumentBuilder db = dbf.newDocumentBuilder();\n    Document doc = db.parse(input);\n}",
+    "correct": [
+      "DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();"
+    ],
+    "uitleg": "Standaard staat DocumentBuilderFactory in Java externe entiteitsresolutie toe. Dit maakt de applicatie kwetsbaar voor XML External Entity (XXE) injecties. Je moet expliciet de eigenschappen instellen om doctype-declaraties en externe entiteiten uit te schakelen."
+  },
+  {
+    "id": "Q-SEC-L1-06b",
+    "doelId": "SEC-L1-06",
+    "type": "bronnenonderzoek",
+    "vraag": "Analyseer de HTTP headers. Welk beveiligingsmechanisme wordt hier correct afgedwongen met de 'Strict-Transport-Security' (HSTS) header?",
+    "bron_type": "tekst",
+    "bron_content": "HTTP/1.1 200 OK\nServer: nginx\nContent-Type: text/html; charset=UTF-8\nStrict-Transport-Security: max-age=31536000\nX-Frame-Options: DENY\nX-Content-Type-Options: nosniff",
+    "opties": [
+      "Het dwingt de browser om alle toekomstige verzoeken naar dit domein gedurende één jaar uitsluitend via HTTPS te versturen.",
+      "Het voorkomt dat de website in een iframe geladen kan worden (anti-clickjacking).",
+      "Het blokkeert cross-site scriptingsaanvallen door inline javascript te verbieden.",
+      "Het dwingt de database af om data versleuteld op te slaan op de harde schijf."
+    ],
+    "correct": 0,
+    "uitleg": "De HTTP Strict-Transport-Security (HSTS) header met max-age=31536000 vertelt de browser dat hij gedurende 31536000 seconden (1 jaar) de site alleen over een beveiligde HTTPS-verbinding mag laden. Dit voorkomt SSL Stripping aanvallen."
+  },
+  {
+    "id": "Q-SEC-L1-10b",
+    "doelId": "SEC-L1-10",
+    "type": "bronnenonderzoek",
+    "vraag": "Analyseer dit logfragment van de webserver. Welke actieve aanval is hier aan de gang?",
+    "bron_type": "tekst",
+    "bron_content": "2026-06-04 19:40:02 GET /login user='admin' status=401 IP=198.51.100.42\n2026-06-04 19:40:03 GET /login user='admin' status=401 IP=198.51.100.42\n2026-06-04 19:40:04 GET /login user='admin' status=401 IP=198.51.100.42\n2026-06-04 19:40:05 GET /login user='admin' status=401 IP=198.51.100.42\n2026-06-04 19:40:06 GET /login user='admin' status=401 IP=198.51.100.42",
+    "opties": [
+      "Een SQL Injection aanval op de login database.",
+      "Een Brute-Force/Credential Stuffing aanval op het administrator account vanaf IP 198.51.100.42.",
+      "Een Distributed Denial of Service (DDoS) aanval.",
+      "Een Cross-Site Request Forgery aanval."
+    ],
+    "correct": 1,
+    "uitleg": "De logs tonen snel opeenvolgende, mislukte inlogpogingen (status 401) op dezelfde gebruikersnaam vanaf één specifiek IP-adres. Dit is een typisch patroon van een brute-force aanval om het wachtwoord te raden."
+  },
+  {
+    "id": "Q-SEC-L1-05b",
+    "doelId": "SEC-L1-05",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen in de juiste volgorde om Multi-Factor Authenticatie (MFA) veilig te activeren voor een gebruiker:",
+    "items": [
+      "Genereer een cryptografisch sterke, willekeurige geheime sleutel (seed) op de server.",
+      "Toon de geheime sleutel als QR-code aan de ingelogde gebruiker via een HTTPS-verbinding.",
+      "Laat de gebruiker de QR-code scannen met een authenticator-app en de eerste 6-cijferige code invoeren op de site.",
+      "Valideer de ingevoerde code op de server; activeer MFA op het account en geef eenmalige backup-codes weer."
+    ]
+  },
+  {
+    "id": "Q-SEC-L1-08b",
+    "doelId": "SEC-L1-08",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen in de juiste volgorde om automatische dependency scanning (Software Supply Chain Security) in te richten in een CI/CD pipeline:",
+    "items": [
+      "Haal de meest recente codebase op (git checkout) op de build server.",
+      "Installeer alle benodigde componenten en bibliotheken (npm install / pip install).",
+      "Voer de kwetsbaarhedenscanner uit (bijv. npm audit / Snyk) om dependencies te vergelijken met CVE-databases.",
+      "Evalueer de resultaten en breek de build af (fail build) als er kwetsbaarheden met een hoge of kritieke CVSS-score worden gevonden."
+    ]
+  },
+  {
+    "id": "Q-SEC-L1-11",
+    "doelId": "SEC-L1-11",
+    "type": "meerkeuze",
+    "vraag": "Welk fundamenteel 'Secure by Design' principe stelt dat een systeem bij een foutieve werking of crash automatisch in een veilige toestand moet eindigen?",
+    "opties": [
+      "Fail Securely",
+      "Defense in Depth",
+      "Minimize Attack Surface",
+      "Secure Defaults"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "Q-SEC-L1-11b",
+    "doelId": "SEC-L1-11",
+    "type": "meerkeuze",
+    "vraag": "Wat is het primaire doel van het principe 'Minimize Attack Surface' (Aanvalsoppervlak minimaliseren)?",
+    "opties": [
+      "Het aantal actieve gebruikers binnen de applicatie beperken.",
+      "Het aantal mogelijke toegangspunten en openstaande functionaliteiten voor een potentiële aanval zo klein mogelijk houden.",
+      "Het fysiek verkleinen van de serverlocatie tegen fysieke inbraak.",
+      "Het minimaliseren van de hoeveelheid netwerkverkeer die de firewall mag doorlaten."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L1-11c",
+    "doelId": "SEC-L1-11",
+    "type": "meerkeuze",
+    "vraag": "Wat beschrijft het principe van 'Defense in Depth' (Verdediging in de diepte) in een software-architectuur?",
+    "opties": [
+      "Het encrypten van data in de database met meerdere cryptografische sleutels.",
+      "Het hanteren van meerdere, onafhankelijke beveiligingslagen zodat het falen van één laag niet direct leidt tot een inbreuk.",
+      "Het beperken van de toegang tot de code repository tot uitsluitend senior ontwikkelaars.",
+      "Het uitsluitend vertrouwen op een extreem sterke netwerkfirewall."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L1-11d",
+    "doelId": "SEC-L1-11",
+    "type": "meerkeuze",
+    "vraag": "Wat is een typisch voorbeeld van het toepassen van 'Secure Defaults' (Standaard restrictief)?",
+    "opties": [
+      "Een API-framework dat standaard alle endpoints blokkeert voor niet-geauthenticeerde gebruikers, tenzij ze expliciet openbaar zijn gemaakt.",
+      "Het automatisch aanmaken van een simpel en universeel wachtwoord (bijv. 'Welkom01') voor elke nieuwe gebruiker.",
+      "Het standaard toestaan van anonieme toegang om de gebruikersregistratie zo drempelloos mogelijk te maken.",
+      "Het tonen van volledige programmeer-stack traces op de foutpagina van een productie-applicatie."
+    ],
+    "correct": 0
+  }
+]

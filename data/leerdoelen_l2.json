@@ -1,0 +1,122 @@
+[
+  {
+    "id": "SEC-L2-01",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_proactive_controls",
+    "titel": "Query Parametrisatie in Python/Java",
+    "omschrijving": "De ontwikkelaar kan SQL-injections voorkomen door query-parametrisatie (prepared statements) correct toe te passen in Python en Java database-APIs.",
+    "type": "procedureel",
+    "tags": ["sql injection", "prepared statements", "java", "python"]
+  },
+  {
+    "id": "SEC-L2-02",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "Veilige Wachtwoordopslag met bcrypt/Argon2",
+    "omschrijving": "De ontwikkelaar kan veilige wachtwoordopslag implementeren in Node.js/Python met behulp van moderne, trage hash-functies (bcrypt/Argon2) en salts.",
+    "type": "procedureel",
+    "tags": ["cryptography", "passwords", "hashing", "nodejs"]
+  },
+  {
+    "id": "SEC-L2-03",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "XSS Mitigatie via Output Encoding",
+    "omschrijving": "De ontwikkelaar begrijpt hoe Cross-Site Scripting (XSS) ontstaat en kan context-specifieke output encoding toepassen in TypeScript en HTML templates.",
+    "type": "procedureel",
+    "tags": ["xss", "output encoding", "typescript", "frontend"]
+  },
+  {
+    "id": "SEC-L2-04",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "Veilige Bestandstoegang & Pad-Traversatie Voorkomen",
+    "omschrijving": "De ontwikkelaar kan input-validatie en veilige pad-oplossingen implementeren om Local File Inclusion (LFI) en pad-traversatie in Python te voorkomen.",
+    "type": "procedureel",
+    "tags": ["path traversal", "file inclusion", "python", "input validation"]
+  },
+  {
+    "id": "SEC-L2-05",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "Veilige Token-gebaseerde Sessies (JWT)",
+    "omschrijving": "De ontwikkelaar weet hoe JSON Web Tokens (JWT) veilig opgeslagen moeten worden en configureert de juiste vlaggen (HttpOnly, Secure) op sessiecookies.",
+    "type": "procedureel",
+    "tags": ["jwt", "session management", "cookies", "typescript"]
+  },
+  {
+    "id": "SEC-L2-06",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "Veilige Linkkoppelingen & Target-Attributen",
+    "omschrijving": "De ontwikkelaar kan tab-napping en reverse-tabnapping aanvallen voorkomen door `rel=\"noopener noreferrer\"` toe te passen op HTML-koppelingen.",
+    "type": "procedureel",
+    "tags": ["tabnapping", "html", "javascript", "frontend"]
+  },
+  {
+    "id": "SEC-L2-07",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "XML External Entity (XXE) Voorkomen",
+    "omschrijving": "De ontwikkelaar weet hoe XML-parsers moeten worden geconfigureerd om externe entiteitsresolutie (XXE) uit te schakelen in Java-applicaties.",
+    "type": "procedureel",
+    "tags": ["xxe", "xml parsing", "java", "configuration"]
+  },
+  {
+    "id": "SEC-L2-08",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Veilige Object Deserialisatie in Python",
+    "omschrijving": "De ontwikkelaar begrijpt het gevaar van Python's pickle module en vermijdt de deserialisatie van niet-gesaniteerde data van gebruikers.",
+    "type": "procedureel",
+    "tags": ["deserialization", "python", "pickle", "rce"]
+  },
+  {
+    "id": "SEC-L2-09",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "CSRF Mitigaties & SameSite Cookie-Attributen",
+    "omschrijving": "De ontwikkelaar kan Cross-Site Request Forgery (CSRF) voorkomen met behulp van SameSite cookie-attributen en unieke anti-CSRF tokens in web-apps.",
+    "type": "procedureel",
+    "tags": ["csrf", "cookies", "samesite", "nodejs"]
+  },
+  {
+    "id": "SEC-L2-10",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Command Injection Voorkomen in Systeemoproepen",
+    "omschrijving": "De ontwikkelaar voorkomt Command Injection door het direct uitvoeren van shell-strings te vermijden en in plaats daarvan veilige proces-APIs te gebruiken in Node.js.",
+    "type": "procedureel",
+    "tags": ["command injection", "nodejs", "child_process", "rce"]
+  },
+  {
+    "id": "SEC-L2-11",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "OAuth en OpenID Connect Flows",
+    "omschrijving": "De leerling begrijpt de werking van gedelegeerde autorisatie via OAuth 2.0 en authenticatie via OIDC, en kan het verschil verklaren tussen veilige back-channel flows (Authorization Code) en onveilig verklaarde front-channel flows (Implicit).",
+    "type": "procedureel",
+    "tags": ["oauth", "oidc", "authentication", "api security"]
+  },
+  {
+    "id": "SEC-L2-12",
+    "niveau": "L2",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "Veilige Cryptografische Algoritmen & Implementaties",
+    "omschrijving": "De leerling kan veilige cryptografische algoritmen (AES-GCM, SHA-256) selecteren en implementeren en begrijpt het gevaar van verouderde protocollen (MD5, SHA-1) en onveilige modi (AES-ECB).",
+    "type": "procedureel",
+    "tags": ["cryptography", "aes", "hashing", "security configuration"]
+  }
+]

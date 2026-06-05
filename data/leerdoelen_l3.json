@@ -1,0 +1,122 @@
+[
+  {
+    "id": "SEC-L3-01",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_asvs",
+    "titel": "Geheimbeheer & Voorkomen van Hardcoded Secrets",
+    "omschrijving": "De security engineer weet hoe hij geheimen (zoals API-keys en database-credentials) buiten de codebase moet houden en deze veilig inlaadt via omgevingsvariabelen of geheime kluizen (vaults) in Java en Node.js.",
+    "type": "procedureel",
+    "tags": ["secrets management", "security design", "java", "nodejs"]
+  },
+  {
+    "id": "SEC-L3-02",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Veilige CORS Configuraties (A05:2021)",
+    "omschrijving": "De security engineer kan veilige Cross-Origin Resource Sharing (CORS) policies configureren in Node.js/Express, waarbij wildcard oorsprongen (*) en credential leaks worden vermeden.",
+    "type": "procedureel",
+    "tags": ["cors", "security configuration", "express", "nodejs"]
+  },
+  {
+    "id": "SEC-L3-03",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_asvs",
+    "titel": "SSRF Evasie & URL Validatie",
+    "omschrijving": "De security engineer kan Server-Side Request Forgery (SSRF) voorkomen door strikte URL-validatie en IP-whitelisting toe te passen op netwerkaanroepen vanuit Python microservices.",
+    "type": "procedureel",
+    "tags": ["ssrf", "network security", "validation", "python"]
+  },
+  {
+    "id": "SEC-L3-04",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_asvs",
+    "titel": "JWT Handtekeningverificatie & Algoritmen",
+    "omschrijving": "De security engineer handhaaft strikte cryptografische verificatie van JSON Web Tokens en weigert expliciet onveilige 'none'-algoritmen.",
+    "type": "procedureel",
+    "tags": ["jwt", "cryptography", "authentication", "api security"]
+  },
+  {
+    "id": "SEC-L3-05",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_asvs",
+    "titel": "Sleutelbeheer & Cryptografische Rotatie",
+    "omschrijving": "De security engineer ontwerpt robuuste processen voor het genereren, opslaan, en regelmatig roteren van cryptografische sleutels conform ASVS-richtlijnen.",
+    "type": "procedureel",
+    "tags": ["key management", "rotation", "cryptography"]
+  },
+  {
+    "id": "SEC-L3-06",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Content Security Policy (CSP) Strategieën",
+    "omschrijving": "De security engineer ontwerpt en configureert een strikte Content Security Policy (CSP) header om XSS and data-exfiltratie effectief te blokkeren.",
+    "type": "procedureel",
+    "tags": ["csp", "headers", "xss mitigation", "security architecture"]
+  },
+  {
+    "id": "SEC-L3-07",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_asvs",
+    "titel": "Veilige Willekeurige Getalgeneratie (PRNG)",
+    "omschrijving": "De security engineer configureert cryptografisch sterke willekeurige getalgeneratoren (CSPRNG) voor security-sensitive tokens in Java en Python.",
+    "type": "procedureel",
+    "tags": ["cryptography", "prng", "csprng", "java"]
+  },
+  {
+    "id": "SEC-L3-08",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "Incident Response & Incidenten Afhandeling",
+    "omschrijving": "De security engineer ontwerpt en volgt de fasen van het Incident Response-proces om inbreuken efficiënt te mitigeren en te documenteren.",
+    "type": "procedureel",
+    "tags": ["incident response", "monitoring", "security management"]
+  },
+  {
+    "id": "SEC-L3-09",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "Federated Identity & XML Signature Wrapping",
+    "omschrijving": "De security engineer herkent en voorkomt XML Signature Wrapping (XSW) kwetsbaarheden in SAML SSO architecturen.",
+    "type": "procedureel",
+    "tags": ["saml", "sso", "xml signature", "authentication"]
+  },
+  {
+    "id": "SEC-L3-10",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_proactive_controls",
+    "titel": "Threat Modeling in de Secure SDLC",
+    "omschrijving": "De security engineer integreert threat modeling (STRIDE/PASTA) vroegtijdig in het ontwikkelproces en beheert risico's systematisch.",
+    "type": "procedureel",
+    "tags": ["threat modeling", "security design", "ssdlc"]
+  },
+  {
+    "id": "SEC-L3-11",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_cheat_sheets",
+    "titel": "OAuth 2.1 Security Best Practices",
+    "omschrijving": "De leerling kan OAuth 2.1 compliant beveiligingsmaatregelen toepassen, zoals het verplicht stellen van PKCE voor alle cliënten, het uitsluiten van Implicit/Credentials grants en het dwingend configureren van exacte redirect matching.",
+    "type": "procedureel",
+    "tags": ["oauth 2.1", "pkce", "api security", "authorization"]
+  },
+  {
+    "id": "SEC-L3-12",
+    "niveau": "L3",
+    "vak": "security",
+    "bron": "owasp_asvs",
+    "titel": "Cryptografisch Ontwerp & Custom Cryptografie",
+    "omschrijving": "De leerling begrijpt het fundamentele risico van het zelf ontwerpen van cryptografische algoritmen en protocollen (security through obscurity) en dwingt het gebruik van publieke standaarden af.",
+    "type": "procedureel",
+    "tags": ["cryptography", "cryptographic design", "standards", "owasp asvs"]
+  }
+]

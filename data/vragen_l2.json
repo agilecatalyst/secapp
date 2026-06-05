@@ -1,0 +1,370 @@
+[
+  {
+    "id": "Q-SEC-L2-01",
+    "doelId": "SEC-L2-01",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze Python-functie die kwetsbaar is voor SQL-injection:",
+    "text": "def get_user_data(username):\n    conn = sqlite3.connect('users.db')\n    cursor = conn.cursor()\n    [query = \"SELECT * FROM accounts WHERE user = '\" + username + \"'\"]\n    cursor.execute(query)\n    return cursor.fetchall()",
+    "correct": [
+      "query = \"SELECT * FROM accounts WHERE user = '\" + username + \"'\""
+    ],
+    "uitleg": "Het direct aan elkaar plakken van de variabele 'username' met de SQL-string creëert een SQL-injection lek. Een aanvaller kan invoer sturen zoals \"' OR '1'='1\" om alle accounts uit te lezen. Gebruik in plaats daarvan geparametriseerde queries (bijv. cursor.execute('SELECT * FROM accounts WHERE user = ?', (username,)))."
+  },
+  {
+    "id": "Q-SEC-L2-02",
+    "doelId": "SEC-L2-02",
+    "type": "meerkeuze",
+    "vraag": "Welk hashing-algoritme geniet volgens de OWASP Cheat Sheet momenteel de voorkeur voor het opslaan van gebruikerswachtwoorden?",
+    "opties": [
+      "MD5 (met een sterke unieke zoutwaarde)",
+      "SHA-256 (omdat het snel en efficiënt is)",
+      "Argon2id (omdat het bestand is tegen GPU-gebaseerde brute-force aanvallen)",
+      "AES-256 (zodat de wachtwoorden later gedecodeerd kunnen worden)"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "Q-SEC-L2-03",
+    "doelId": "SEC-L2-03",
+    "type": "detective",
+    "vraag": "Klik op de specifieke regel in deze JavaScript-functie die een DOM-gebaseerd Cross-Site Scripting (XSS) lek bevat:",
+    "text": "function updateGreeting() {\n    const name = new URLSearchParams(window.location.search).get('name');\n    const greetingBox = document.getElementById('greeting');\n    [greetingBox.innerHTML = `Welkom, ${name}!`;]\n}",
+    "correct": [
+      "greetingBox.innerHTML = `Welkom, ${name}!`;"
+    ],
+    "uitleg": "Door de niet-gesaniteerde invoer 'name' rechtstreeks in 'innerHTML' te injecteren, kan een aanvaller kwaadaardige JavaScript-code uitvoeren (bijvoorbeeld via ?name=<img src=x onerror=alert(1)>). Gebruik 'textContent' in plaats van 'innerHTML' om de invoer als platte tekst te behandelen."
+  },
+  {
+    "id": "Q-SEC-L2-04",
+    "doelId": "SEC-L2-04",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze Python-code die een Path Traversal (LFI) lek veroorzaakt door onveilige bestandsresolutie:",
+    "text": "def serve_user_file(filename):\n    base_dir = '/var/www/uploads/'\n    [filepath = os.path.join(base_dir, filename)]\n    with open(filepath, 'r') as f:\n        return f.read()",
+    "correct": [
+      "filepath = os.path.join(base_dir, filename)"
+    ],
+    "uitleg": "Het direct samenvoegen van een gebruikersinvoer 'filename' met een base directory via os.path.join voorkomt geen pad-traversatie als de invoer '../' bevat (bijvoorbeeld '.././../etc/passwd'). Je moet controleren of het resulterende pad daadwerkelijk ligt binnen de base directory met os.path.abspath of invoer valideren tegen een whitelist."
+  },
+  {
+    "id": "Q-SEC-L2-05",
+    "doelId": "SEC-L2-05",
+    "type": "meerkeuze",
+    "vraag": "Hoe moet een JWT-sessiecookie in TypeScript worden geconfigureerd om Cross-Site Scripting (XSS) diefstal te voorkomen?",
+    "opties": [
+      "Met het cookie attribuut 'Secure: false'.",
+      "Door het cookie te markeren met 'HttpOnly: true', waardoor client-side JavaScript er niet bij kan.",
+      "Door het token te coderen met Base64 in plaats van JSON.",
+      "Door het token op te slaan in 'localStorage' zonder cookies te gebruiken."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L2-06",
+    "doelId": "SEC-L2-06",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze HTML-link die kwetsbaar is voor reverse-tabnapping (window.opener toegang):",
+    "text": "<!-- Externe link naar partner site -->\n[<a href=\"https://untrusted-partner.com\" target=\"_blank\">Bezoek Partner</a>]\n<p>Klik hierboven om onze partner te bezoeken.</p>",
+    "correct": [
+      "<a href=\"https://untrusted-partner.com\" target=\"_blank\">Bezoek Partner</a>"
+    ],
+    "uitleg": "Het openen van een externe link met target='_blank' zonder rel='noopener noreferrer' stelt de geopende pagina in staat om via window.opener.location de oorspronkelijke pagina te wijzigen naar een phishing-site. Voeg altijd rel='noopener noreferrer' toe."
+  },
+  {
+    "id": "Q-SEC-L2-07",
+    "doelId": "SEC-L2-07",
+    "type": "meerkeuze",
+    "vraag": "Hoe voorkom je XML External Entity (XXE) aanvallen bij het configureren van een DocumentBuilderFactory in Java?",
+    "opties": [
+      "By de databaseverbinding te beveiligen met SSL/TLS.",
+      "Door de parser factory expliciet zo te configureren dat externe DTD's (disallow-doctype-decl) en externe entiteitsresolutie worden uitgeschakeld.",
+      "Door het XML-bestand te hernoemen naar .txt voor het parsen.",
+      "Door alle XML-tags om te zetten naar hoofdletters voor validatie."
+    ],
+    "correct": 1
+  },
+  {
+    "id": "Q-SEC-L2-08",
+    "doelId": "SEC-L2-08",
+    "type": "detective",
+    "vraag": "Klik op de regel in dit Python-script die onveilige deserialisatie uitvoert op invoer die rechtstreeks van de socket komt:",
+    "text": "import pickle\nimport socket\n\ns = socket.socket()\ns.bind(('localhost', 9999))\ns.listen(1)\nconn, addr = s.accept()\ndata = conn.recv(4096)\n[obj = pickle.loads(data)]\nprint('Geladen:', obj)",
+    "correct": [
+      "obj = pickle.loads(data)"
+    ],
+    "uitleg": "De functie pickle.loads is extreem gevaarlijk wanneer deze wordt uitgevoerd op niet-gesaniteerde invoer. Pickled data kan willekeurige Python-code bevatten die tijdens het laden direct wordt uitgevoerd (Remote Code Execution). Gebruik veilige formaten zoals JSON."
+  },
+  {
+    "id": "Q-SEC-L2-09",
+    "doelId": "SEC-L2-09",
+    "type": "meerkeuze",
+    "vraag": "Welk SameSite-attribuut op cookies biedt de beste ingebouwde bescherming tegen Cross-Site Request Forgery (CSRF) voor de meeste API's?",
+    "opties": [
+      "SameSite=None (staat alle cross-site cookies toe)",
+      "SameSite=Lax (verstuurt cookies alleen mee bij veilige top-level navigatie, standaard in moderne browsers)",
+      "SameSite=Strict (verstuurt cookies nooit mee bij cross-site links, biedt maximale veiligheid maar vermindert de UX)",
+      "SameSite=Bypass (schakelt beveiliging uit voor vertrouwde domeinen)"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "Q-SEC-L2-10",
+    "doelId": "SEC-L2-10",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze Node.js express route die kwetsbaar is voor OS Command Injection:",
+    "text": "const { exec } = require('child_process');\napp.get('/ping', (req, res) => {\n    const ip = req.query.ip;\n    [exec(`ping -c 3 ${ip}`, (err, stdout) => {])\n        res.send(stdout);\n    });\n});",
+    "correct": [
+      "exec(`ping -c 3 ${ip}`, (err, stdout) => {"
+    ],
+    "uitleg": "Het doorgeven van ongefilterde parameters aan exec start een systeem-shell en staat command-chaining toe (bijv. ip = '127.0.0.1; cat /etc/passwd'). Gebruik in plaats daarvan execFile of spawn die argumenten als een array accepteren zonder shell-interpretatie."
+  },
+  {
+    "id": "Q-SEC-L2-01b",
+    "doelId": "SEC-L2-01",
+    "type": "meerkeuze",
+    "vraag": "Welke placeholder syntax moet je in Python's sqlite3 module gebruiken om parametrisatie correct toe te passen?",
+    "opties": [
+      "De format string syntax (bijv. f'SELECT * FROM users WHERE name={name}')",
+      "Het vraagteken placeholder symbool '?' (bijv. execute('SELECT * FROM users WHERE name=?', (name,)))",
+      "De string interpolatie syntax '%' (bijv. 'SELECT * FROM users WHERE name=%s' % name)",
+      "Er zijn geen placeholders nodig; SQLite doet dit automatisch."
+    ],
+    "correct": 1,
+    "uitleg": "Het vraagteken '?' is de correcte geparametriseerde placeholder voor de standaard sqlite3 module in Python. Hierdoor scheidt de database-engine code en data strikt, wat SQL-injection onmogelijk maakt. String concatenatie of interpolatie met f-strings of '%' is kwetsbaar."
+  },
+  {
+    "id": "Q-SEC-L2-04b",
+    "doelId": "SEC-L2-04",
+    "type": "meerkeuze",
+    "vraag": "Wat is de veiligste manier om Path Traversal te voorkomen bij het resolven van bestandsnamen in Node.js?",
+    "opties": [
+      "Gebruik een reguliere expressie om alle '../' strings uit de invoer te filteren.",
+      "Converteer het pad naar een absoluut pad met 'path.resolve()' en controleer of het begint met het toegestane basispad.",
+      "Hernoem alle bestanden naar willekeurige UUIDs bij het opslaan.",
+      "Schakel read-rechten uit voor de root directory van het OS."
+    ],
+    "correct": 1,
+    "uitleg": "Filteren van '../' is onveilig omdat aanvallers dit kunnen omzeilen (bijv. met URL encoding '%2e%2e%2f' of geneste patronen '....//'). De beste manier is om met 'path.resolve()' of 'path.join()' het absolute pad te bepalen en te controleren of het begint met de base directory (bijv. via 'startsWith()')."
+  },
+  {
+    "id": "Q-SEC-L2-06b",
+    "doelId": "SEC-L2-06",
+    "type": "meerkeuze",
+    "vraag": "Welk beveiligingsrisico (Tabnapping) ontstaat er wanneer je een HTML link opent met target='_blank' zonder rel='noopener'?",
+    "opties": [
+      "De geopende pagina kan de CSS van je oorspronkelijke pagina aanpassen.",
+      "De geopende pagina krijgt via 'window.opener' toegang tot de oorspronkelijke pagina en kan de URL daarvan wijzigen naar een phishing-site.",
+      "De geopende pagina kan cookies stelen die gemarkeerd zijn met HttpOnly.",
+      "Er is geen risico; moderne browsers blokkeren dit standaard op alle platformen."
+    ],
+    "correct": 1,
+    "uitleg": "Wanneer target='_blank' wordt gebruikt zonder rel='noopener' of rel='noreferrer', krijgt de doelsite via het Javascript-object 'window.opener' controle over het tabblad van de gebruiker en kan deze stilletjes doorsturen naar een kwaadaardige phishing-site."
+  },
+  {
+    "id": "Q-SEC-L2-08b",
+    "doelId": "SEC-L2-08",
+    "type": "meerkeuze",
+    "vraag": "Welk formaat geniet volgens de OWASP guidelines de voorkeur boven Python's 'pickle' voor het veilig deserialiseren van gestructureerde data?",
+    "opties": [
+      "JSON of Protocol Buffers (omdat deze data-only formaten zijn en geen willekeurige code uitvoeren)",
+      "XML (omdat XML standaard veilig is)",
+      "YAML (met de standaard unsafe loader)",
+      "Java Serialized Objects"
+    ],
+    "correct": 0,
+    "uitleg": "Data-only formaten zoals JSON of Protocol Buffers (Protobuf) voeren geen code uit tijdens het parsen, wat ze inherent veilig maakt voor deserialisatie-aanvallen. Formaten zoals Python's pickle of YAML's unsafe load kunnen willekeurige code-objecten reconstrueren en uitvoeren."
+  },
+  {
+    "id": "Q-SEC-L2-10b",
+    "doelId": "SEC-L2-10",
+    "type": "meerkeuze",
+    "vraag": "Waarom is Node.js 'spawn' veiliger dan 'exec' bij het uitvoeren van systeemcommando's met gebruikersinvoer?",
+    "opties": [
+      "Omdat 'spawn' automatisch alle invoer versleutelt met AES.",
+      "Omdat 'spawn' geen systeem-shell start, maar direct het uitvoerbare bestand aanroept en argumenten als een array doorgeeft zonder shell-interpretatie.",
+      "Omdat 'exec' alleen werkt op Windows en 'spawn' op alle platformen.",
+      "Omdat 'spawn' een ingebouwde firewall bevat."
+    ],
+    "correct": 1,
+    "uitleg": "De functie 'exec' start standaard een shell (bijv. /bin/sh) en voert het commando uit als een string. Hierdoor kan een aanvaller shell-metakarakters gebruiken (zoals ; of &&) voor command injection. De functie 'spawn' of 'execFile' start de executable rechtstreeks zonder shell, waardoor argumenten als pure data worden behandeld."
+  },
+  {
+    "id": "Q-SEC-L2-05b",
+    "doelId": "SEC-L2-05",
+    "type": "detective",
+    "vraag": "Klik op de regel in dit Express cookie-configuratieobject die kwetsbaar is voor diefstal via XSS (missing flags):",
+    "text": "app.get('/login', (req, res) => {\n    res.cookie('session_token', 'xyz789', {\n        secure: true,\n        [httpOnly: false,]\n        sameSite: 'strict'\n    });\n    res.send('Ingelogd!');\n});",
+    "correct": [
+      "httpOnly: false,"
+    ],
+    "uitleg": "Wanneer httpOnly op false staat (of ontbreekt), kan client-side JavaScript het cookie uitlezen via document.cookie. Dit stelt aanvallers in staat om bij een XSS-kwetsbaarheid direct de sessie-tokens van gebruikers te stelen. Zet httpOnly altijd op true."
+  },
+  {
+    "id": "Q-SEC-L2-09b",
+    "doelId": "SEC-L2-09",
+    "type": "detective",
+    "vraag": "Klik op de regel in deze Node.js sessie-instelling die kwetsbaar is voor CSRF-aanvallen door ontbrekende browser-restricties:",
+    "text": "app.use(session({\n    secret: 'session-secret-key',\n    cookie: {\n        secure: true,\n        httpOnly: true,\n        [sameSite: 'none']\n    }\n}));",
+    "correct": [
+      "sameSite: 'none'"
+    ],
+    "uitleg": "sameSite: 'none' zorgt ervoor dat de browser het cookie meestuurt bij alle cross-site verzoeken. Dit maakt de applicatie kwetsbaar voor Cross-Site Request Forgery (CSRF). Gebruik sameSite: 'strict' of 'lax' om dit te voorkomen."
+  },
+  {
+    "id": "Q-SEC-L2-03b",
+    "doelId": "SEC-L2-03",
+    "type": "bronnenonderzoek",
+    "vraag": "Waarom vormt deze JWT-ondertekening een ernstig beveiligingsrisico?",
+    "bron_type": "tekst",
+    "bron_content": "JWT Header:\n{\n  \"alg\": \"HS256\",\n  \"typ\": \"JWT\"\n}\nJWT Payload:\n{\n  \"sub\": \"1234567890\",\n  \"name\": \"John Doe\",\n  \"admin\": true\n}\nSleutelsterkte: Het token is ondertekend met een zwakke, eenvoudige secret '12345'",
+    "opties": [
+      "Omdat het token geen verloopdatum (exp claim) bevat.",
+      "Omdat het gebruikte HMAC-SHA256 (HS256) algoritme kwetsbaar is voor offline brute-force aanvallen; met een zwak geheim zoals '12345' kan een aanvaller de handtekening kraken, de payload aanpassen (bijv. admin naar true zetten) en het token opnieuw ondertekenen.",
+      "Omdat de payload persoonsgegevens bevat die niet gecodeerd zijn.",
+      "Omdat HS256 verboden is volgens de RFC-specificaties."
+    ],
+    "correct": 1,
+    "uitleg": "Symmetrische algoritmen zoals HS256 vereisen een sterke, lange, willekeurige sleutel. Als het geheim zwak is, kan een aanvaller met tools zoals John the Ripper of Hashcat offline miljarden combinaties proberen om de sleutel te achterhalen. Gebruik bij voorkeur asymmetrische algoritmen zoals RS256 of zeer sterke geheimen."
+  },
+  {
+    "id": "Q-SEC-L2-02b",
+    "doelId": "SEC-L2-02",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen voor het veilig opslaan van een wachtwoord met bcrypt in de juiste volgorde:",
+    "items": [
+      "Genereer een cryptografisch sterke, unieke zoutwaarde (salt) met een gedefinieerde work factor.",
+      "Combineer het wachtwoord in platte tekst met het zout en voer de trage hashfunctie uit.",
+      "Sla de resulterende hashwaarde (inclusief de salt en work factor parameters) op in de database."
+    ]
+  },
+  {
+    "id": "Q-SEC-L2-07b",
+    "doelId": "SEC-L2-07",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen in de juiste volgorde om een Java DocumentBuilderFactory XXE-veilig te configureren:",
+    "items": [
+      "Maak een nieuwe instantie aan met DocumentBuilderFactory.newInstance().",
+      "Schakel doctype-declaraties volledig uit door het attribuut 'disallow-doctype-decl' op true te zetten.",
+      "Schakel externe algemene entiteiten en externe parameter-entiteiten uit op de factory.",
+      "Maak de DocumentBuilder aan en parseer de XML-input."
+    ]
+  },
+  {
+    "id": "Q-SEC-L2-11",
+    "doelId": "SEC-L2-11",
+    "type": "meerkeuze",
+    "vraag": "Waarom is de OAuth 2.0 Implicit Grant flow (waarbij access tokens via de URL-hash direct naar de browser worden gestuurd) nu formeel verbannen en als onveilig gemarkeerd?",
+    "opties": [
+      "Omdat het access token direct lekt in de browsergeschiedenis, server logs en Referer-headers van externe websites.",
+      "Omdat het token uitsluitend werkt met verouderde SHA-1 hashes.",
+      "Omdat Implicit flow vereist dat cliënten een database-wachtwoord opslaan.",
+      "Omdat het token hiermee niet versleuteld verzonden kan worden via HTTPS."
+    ],
+    "correct": 0
+  },
+  {
+    "id": "Q-SEC-L2-11b",
+    "doelId": "SEC-L2-11",
+    "type": "bronnenonderzoek",
+    "vraag": "Je inspecteert deze OAuth 2.0 authorization request URI van een Single Page Application (SPA). Welk type flow wordt hier geïnitieerd, en wat is het risico?",
+    "bron_type": "tekst",
+    "bron_content": "GET /authorize?response_type=token&client_id=spa-client-app&redirect_uri=https://my-app.com/callback&state=xyz HTTP/1.1\nHost: identity-provider.com",
+    "opties": [
+      "De Authorization Code Flow, wat veilig is voor SPAs.",
+      "De Client Credentials Flow, wat vereist dat het client-geheim openbaar in de browser staat.",
+      "De Implicit Flow (vanwege 'response_type=token'), wat ertoe leidt dat het access token direct in de URL van de browser-terugbelaadactie (redirect) lekt.",
+      "De Resource Owner Password Credentials flow, wat de inloggegevens van de gebruiker rechtstreeks blootstelt."
+    ],
+    "correct": 2,
+    "uitleg": "De aanwezigheid van 'response_type=token' geeft aan dat de client de Implicit Flow gebruikt. Hierbij stuurt de Identity Provider het access token direct terug in het URL-fragment (#access_token=...). Omdat dit in de browseromgeving gebeurt, kan het token makkelijk onderschept worden door browser-extensies of via Referer headers."
+  },
+  {
+    "id": "Q-SEC-L2-11c",
+    "doelId": "SEC-L2-11",
+    "type": "meerkeuze",
+    "vraag": "Welke beveiligingsrol speelt de 'state' parameter in een standaard OAuth 2.0 Authorization Flow?",
+    "opties": [
+      "Het versleutelt de authenticatiegegevens tijdens het transport via het netwerk.",
+      "Het voorkomt Cross-Site Request Forgery (CSRF) door te verifiëren of de callback afkomstig is van dezelfde browserinstantie die de flow startte.",
+      "Het specificeert welke rechten (scopes) de client wil verkrijgen op de resource server.",
+      "Het slaat de inlogsessie van de gebruiker permanent op in de browser."
+    ],
+    "correct": 1,
+    "uitleg": "Door een unieke, onvoorspelbare 'state' waarde te genereren voor de inlogpoging en deze bij de callback te verifiëren, zorgt de client ervoor dat een aanvaller de gebruiker niet stilletjes kan inloggen met een kwaadaardige authorization code (CSRF-beveiliging)."
+  },
+  {
+    "id": "Q-SEC-L2-11d",
+    "doelId": "SEC-L2-11",
+    "type": "bronnenonderzoek",
+    "vraag": "Je analyseert deze JWT payload. Wat voor type token is dit op basis van de claims, en wat is de functie van de 'sub' claim?",
+    "bron_type": "tekst",
+    "bron_content": "JWT Header:\n{\n  \"alg\": \"RS256\",\n  \"typ\": \"JWT\"\n}\nJWT Payload:\n{\n  \"iss\": \"https://auth.company.com\",\n  \"sub\": \"user_987123\",\n  \"aud\": \"my-client-app-id\",\n  \"exp\": 1780000000,\n  \"email\": \"developer@company.com\"\n}",
+    "opties": [
+      "Dit is een ID Token (OIDC); 'sub' (Subject) bevat de unieke identifier van de geauthenticeerde gebruiker.",
+      "Dit is een Access Token; 'sub' bevat de lijst van toegestane sub-scopes.",
+      "Dit is een Refresh Token; 'sub' bevat de public key van de client.",
+      "Dit is een Client Token; 'sub' staat voor de 'subscription' status van de client."
+    ],
+    "correct": 0,
+    "uitleg": "Claims zoals 'iss' (issuer), 'sub' (subject), 'aud' (audience) en 'email' zijn kenmerkend voor een OpenID Connect (OIDC) ID Token. De 'sub' claim staat voor Subject, wat de unieke en onveranderlijke identifier van de gebruiker is binnen de Identity Provider."
+  },
+  {
+    "id": "Q-SEC-L2-12",
+    "doelId": "SEC-L2-12",
+    "type": "meerkeuze",
+    "vraag": "Waarom is de AES-ECB (Electronic Codebook) encryptiemodus onveilig verklaard voor het versleutelen van gestructureerde gegevens?",
+    "opties": [
+      "Omdat het uitsluitend werkt met cryptografische sleutels die korter zijn dan 128 bits.",
+      "Omdat het elk blok platte tekst onafhankelijk versleutelt met dezelfde sleutel. Hierdoor resulteren gelijke invoerblokken in gelijke cijfertekstblokken, waardoor patronen in de data zichtbaar blijven.",
+      "Omdat het de CPU van de server te zwaar belast vergeleken met andere modi.",
+      "Omdat het geen ondersteuning biedt voor het gebruik van wachtwoorden."
+    ],
+    "correct": 1,
+    "uitleg": "AES-ECB gebruikt geen Initialization Vector (IV) of chaining tussen blokken. Als twee blokken platte tekst identiek zijn, is de resulterende cijfertekst dat ook. Dit leidt tot lekkage van patronen (zoals de bekende ECB-penguin afbeelding, die na encryptie nog steeds herkenbaar is)."
+  },
+  {
+    "id": "Q-SEC-L2-12b",
+    "doelId": "SEC-L2-12",
+    "type": "bronnenonderzoek",
+    "vraag": "Welke cryptografische fout wordt er in dit Python codefragment gemaakt bij het genereren van een veilige hash?",
+    "bron_type": "tekst",
+    "bron_content": "import hashlib\n\ndef generate_secure_hash(data):\n    # Genereer integriteitscontrole van data\n    return hashlib.md5(data.encode()).hexdigest()",
+    "opties": [
+      "Het vergeten te converteren van de string naar een byte-array.",
+      "Het gebruik van het MD5-algoritme, wat wegens bekende botsingen (collision vulnerabilities) als onveilig en verouderd wordt beschouwd voor beveiligingsdoeleinden.",
+      "Het gebruik van Python's ingebouwde 'hashlib' bibliotheek in plaats van een externe library.",
+      "De functie retourneert de hashwaarde in hexadecimaal formaat."
+    ],
+    "correct": 1,
+    "uitleg": "MD5 is cryptografisch gebroken. Aanvallers kunnen eenvoudig twee verschillende inputs genereren die resulteren in exact dezelfde MD5-hash (een collision attack). Gebruik voor integriteit of hashing minstens SHA-256 of SHA-3."
+  },
+  {
+    "id": "Q-SEC-L2-12c",
+    "doelId": "SEC-L2-12",
+    "type": "meerkeuze",
+    "vraag": "Wat is de voornaamste reden waarom hergebruik van een Initialization Vector (IV) met dezelfde sleutel (vooral in AES-GCM) ten strengste verboden is?",
+    "opties": [
+      "Het zorgt ervoor dat de databaseverbinding trager reageert.",
+      "Het stelt een aanvaller in staat om via XOR-analyses de vertrouwelijkheid en authenticiteit van de versleutelde berichten volledig te breken.",
+      "Het dwingt de browser om het sessie-cookie te weigeren.",
+      "Het verandert de sleutelsterkte van 256 bits naar 128 bits."
+    ],
+    "correct": 1,
+    "uitleg": "Bij streams- of counter-modi (zoals GCM) resulteert het hergebruiken van een IV met dezelfde sleutel in het hergebruik van de keystream. Een aanvaller kan door twee gecodeerde berichten met elkaar te XOR-en de platte tekst reconstrueren. Genereer voor elk verzoek een unieke, cryptografisch veilige random IV."
+  },
+  {
+    "id": "Q-SEC-L2-12d",
+    "doelId": "SEC-L2-12",
+    "type": "bronnenonderzoek",
+    "vraag": "Je analyseert deze Node.js encryptiecode. Waarom is deze specifieke AES-CBC implementatie onveilig?",
+    "bron_type": "tekst",
+    "bron_content": "const crypto = require('crypto');\nconst algorithm = 'aes-256-cbc';\nconst key = crypto.scryptSync('my-password', 'salt', 32);\nconst iv = Buffer.alloc(16, 0); // Vaste IV gevuld met nullen\n\nconst cipher = crypto.createCipheriv(algorithm, key, iv);",
+    "opties": [
+      "Omdat er een sleutelsterkte van 256 bits wordt gebruikt.",
+      "Omdat de Initialization Vector (IV) is geconfigureerd als een statische, met nullen gevulde buffer, wat betekent dat dezelfde platte tekst altijd in exact dezelfde cijfertekst resulteert bij herhaalde encryptie.",
+      "Omdat scryptSync niet geschikt is voor het afleiden van sleutels.",
+      "Omdat de buffer-allocatie niet via HTTPS verloopt."
+    ],
+    "correct": 1,
+    "uitleg": "Een Initialization Vector (IV) moet onvoorspelbaar en uniek zijn voor elk encryptieverzoek. Door 'Buffer.alloc(16, 0)' te gebruiken, wordt de IV statisch (altijd 16 nullen). Hierdoor verliest CBC-modus zijn bescherming tegen replay-aanvallen en patronen-analyse. Gebruik 'crypto.randomBytes(16)' om een veilige IV te genereren."
+  }
+]

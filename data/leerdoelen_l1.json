@@ -1,0 +1,112 @@
+[
+  {
+    "id": "SEC-L1-01",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Begrip van Injection (A03:2021)",
+    "omschrijving": "De leerling begrijpt wat een SQL-injection en Command-injection inhouden en kan uitleggen hoe onbetrouwbare invoer de logica van een database of systeem kan kapen.",
+    "type": "declaratief",
+    "tags": ["injection", "sql", "input validation"]
+  },
+  {
+    "id": "SEC-L1-02",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Authenticatie vs Autorisatie (A01:2021)",
+    "omschrijving": "De leerling kan het fundamentele verschil uitleggen tussen het bewijzen van identiteit (authenticatie) en het verlenen van specifieke rechten en privileges (autorisatie).",
+    "type": "declaratief",
+    "tags": ["authentication", "authorization", "broken access control"]
+  },
+  {
+    "id": "SEC-L1-03",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Begrip van Cross-Site Scripting (A03:2021)",
+    "omschrijving": "De leerling begrijpt hoe Cross-Site Scripting (XSS) werkt en hoe aanvallers schadelijke scripts kunnen injecteren in webpagina's van andere gebruikers.",
+    "type": "declaratief",
+    "tags": ["xss", "cross-site scripting", "frontend"]
+  },
+  {
+    "id": "SEC-L1-04",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_proactive_controls",
+    "titel": "Principe van de Minste Privilege",
+    "omschrijving": "De leerling begrijpt dat gebruikers en processen alleen de minimale rechten moeten krijgen die nodig zijn om hun tasks uit te voeren.",
+    "type": "declaratief",
+    "tags": ["least privilege", "authorization", "access control"]
+  },
+  {
+    "id": "SEC-L1-05",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Veiligheid via Multi-Factor Authenticatie (A07:2021)",
+    "omschrijving": "De leerling begrijpt waarom enkel een wachtwoord onvoldoende is en hoe MFA/2FA een cruciale extra verdedigingslaag toevoegt tegen identiteitsdiefstal.",
+    "type": "declaratief",
+    "tags": ["authentication", "mfa", "passwords"]
+  },
+  {
+    "id": "SEC-L1-06",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Bescherming van Gevoelige Gegevens (A02:2021)",
+    "omschrijving": "De leerling begrijpt het belang van encryptie in rust (opslag) en in transit (netwerkverkeer) voor het beschermen van persoonsgegevens en wachtwoorden.",
+    "type": "declaratief",
+    "tags": ["cryptography", "encryption", "sensitive data"]
+  },
+  {
+    "id": "SEC-L1-07",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Voorkomen van Beveiligingsmisconfiguraties (A05:2021)",
+    "omschrijving": "De leerling begrijpt de risico's van standaardwachtwoorden, onnodig openstaande poorten en debug-modi die in productie aanstaan.",
+    "type": "declaratief",
+    "tags": ["configuration", "hardening", "misconfiguration"]
+  },
+  {
+    "id": "SEC-L1-08",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Beheer van Afhankelijkheden & Componenten (A06:2021)",
+    "omschrijving": "De leerling begrijpt dat het gebruik van verouderde bibliotheken of third-party code zonder controle grote beveiligingsrisico's met zich meebrengt.",
+    "type": "declaratief",
+    "tags": ["dependency", "vulnerability scan", "supply chain"]
+  },
+  {
+    "id": "SEC-L1-09",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Gevaren van Onveilige Deserialisatie (A08:2021)",
+    "omschrijving": "De leerling begrijpt conceptueel hoe het omzetten van onvertrouwde data terug naar code-objecten kan leiden tot Remote Code Execution (RCE).",
+    "type": "declaratief",
+    "tags": ["deserialization", "integrity", "rce"]
+  },
+  {
+    "id": "SEC-L1-10",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_top_10",
+    "titel": "Het Belang van Logging & Monitoring (A09:2021)",
+    "omschrijving": "De leerling begrijpt waarom het loggen van beveiligingsgebeurtenissen essentieel is om actieve aanvallen te detecteren en achteraf te auditeren.",
+    "type": "declaratief",
+    "tags": ["logging", "monitoring", "audit trail"]
+  },
+  {
+    "id": "SEC-L1-11",
+    "niveau": "L1",
+    "vak": "security",
+    "bron": "owasp_proactive_controls",
+    "titel": "Secure by Design & Secure Defaults",
+    "omschrijving": "De leerling begrijpt fundamentele secure-by-design principes (zoals Fail Securely, Defense in Depth en Secure Defaults) en kan verklaren waarom veiligheid in de ontwerpfase ingebakken moet zijn.",
+    "type": "declaratief",
+    "tags": ["secure by design", "design", "security defaults"]
+  }
+]
