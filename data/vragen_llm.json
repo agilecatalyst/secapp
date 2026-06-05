@@ -345,5 +345,58 @@
       "De code wordt binnen de sandbox uitgevoerd onder een niet-geprivilegieerde gebruiker met strikte geheugen- en CPU-limieten.",
       "De applicatie haalt de stdout/stderr op, vernietigt de sandbox volledig en geeft het resultaat terug aan de agent."
     ]
+  },
+  {
+    "id": "Q-LLM-L1-01c",
+    "doelId": "LLM-L1-01",
+    "type": "tijdlijn",
+    "vraag": "Zet de verdedigingsstappen tegen Indirect Prompt Injection in de juiste volgorde — van het moment dat externe data binnenkomt tot de LLM een antwoord geeft:",
+    "items": [
+      "Saniteer en strip de externe data (e-mail, webpagina, document) van instructie-achtige patronen vóór verwerking.",
+      "Geef externe inhoud een apart 'data'-label in de prompt-structuur zodat het model onderscheid kan maken tussen instructies en data.",
+      "Voer de LLM-aanroep uit met de gesaniteerde, gelabelde context.",
+      "Valideer de LLM-output op onverwachte commando's of acties voordat deze worden uitgevoerd of getoond."
+    ],
+    "uitleg": "Indirect Prompt Injection sluipt mee in externe data die het model verwerkt. Defensie begint bij de bron (sanitatie + labeling) én eindigt bij de output (guardrails) — nooit slechts één kant beveiligen."
+  },
+  {
+    "id": "Q-LLM-L3-01c",
+    "doelId": "LLM-L3-01",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen voor een security audit van een bestaande LLM-systeemprompt in de juiste volgorde:",
+    "items": [
+      "Inventariseer alle informatie in de systeemprompt: instructies, credentials, interne URL's en rolbeschrijvingen.",
+      "Verwijder alle secrets (API-keys, wachtwoorden, interne endpoints) en vervang ze door runtime-injectie via een vault.",
+      "Test of het model via adversarial prompts de resterende systeempromptinhoud kan exfiltreren.",
+      "Documenteer de definitieve systeempromptinhoud en stel een reviewproces in bij elke wijziging."
+    ],
+    "uitleg": "Systeemprompts worden door veel modellen niet strikt geheim gehouden — een aanvaller kan via prompt injection de inhoud proberen te extraheren. Secrets horen nooit in een systeemprompt; gebruik een vault voor runtime-injectie."
+  },
+  {
+    "id": "Q-LLM-L3-02c",
+    "doelId": "LLM-L3-02",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen voor het ontwerpen van een Excessive Agency-beperking voor een AI-agent met schrijfrechten in de juiste volgorde:",
+    "items": [
+      "Inventariseer alle tools en acties die de agent kan uitvoeren en classificeer ze als alleen-lezen of schrijvend/destructief.",
+      "Beperk schrijvende en destructieve acties tot een minimale set (Least Privilege) en schakel niet-benodigde tools uit.",
+      "Voeg voor elke schrijvende actie een Human-in-the-Loop bevestigingsstap toe vóór uitvoering.",
+      "Log alle tool-aanroepen van de agent en stel een alert in bij afwijkend of onverwacht toolgebruik."
+    ],
+    "uitleg": "Excessive Agency ontstaat als een agent meer kan dan nodig is. De combinatie van Least Privilege + HITL + monitoring zorgt dat zelfs een gecompromitteerde agent geen onomkeerbare schade kan aanrichten."
+  },
+  {
+    "id": "Q-LLM-L3-04d",
+    "doelId": "LLM-L3-04",
+    "type": "meerkeuze",
+    "vraag": "Een RAG-applicatie haalt documenten op uit een gedeelde kennisbank die ook door externe gebruikers gevuld kan worden. Welk aanvalsscenario is hier specifiek van toepassing?",
+    "opties": [
+      "Model Denial of Service — de kennisbank maakt het model te traag door te veel tokens te sturen.",
+      "Data Poisoning via de RAG-context: een aanvaller plaatst een document met verborgen instructies in de kennisbank, die het model tijdens retrieval oppikt en als geldige instructie uitvoert (Indirect Prompt Injection via de vectorstore).",
+      "Training Data Poisoning — de aanvaller traint het model opnieuw via de kennisbank.",
+      "Insecure Output Handling — het model genereert SQL-queries op basis van de opgehaalde documenten."
+    ],
+    "correct": 1,
+    "uitleg": "Bij RAG-architecturen is de vectorstore een aanvalsoppervlak. Een kwaadaardig document kan instructies bevatten die het model als context oppikt. Valideer en saniteer elk document bij ingest, niet alleen bij gebruik."
   }
 ]

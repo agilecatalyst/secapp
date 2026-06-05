@@ -41,6 +41,9 @@ De database is opgesplitst per niveau (L1, L2, L3) en per traject (LLM) om het o
 ### C. Tooling & Kwaliteitsbewaking
 *   **`validate_schema.py`**: Een Python-testscript dat de JSON-databases controleert op syntaxfouten, missende velden, ongeldige vraagtypes en referentiële integriteit (bestaat het gekoppelde `doelId` wel?).
 
+### Optioneel feedback-veld: `uitleg`
+Vragen van alle types **kunnen** een `uitleg`-string bevatten. `renderers.js` en `handleTimeout()` in `app.js` tonen dit via `feedbackExplanation()` in `utils.js`. Detective-vragen vereisen `uitleg` (schema); overige types vallen terug op generieke tekst als `uitleg` ontbreekt.
+
 ---
 
 ## 2. Game Engine Logica & Vraagtypes
@@ -63,7 +66,7 @@ $$\text{Score} = (100 \times \text{Niveau Multiplier}) + \text{Tijdsbonus}$$
 ---
 ## 3. Vragenmatrix (Huidige Database)
 
-De actuele status en details van alle 104 vragen in de database zijn ondergebracht in een apart bestand ter vereenvoudiging van het onderhoud:
+De actuele status en details van alle 118 vragen in de database zijn ondergebracht in een apart bestand ter vereenvoudiging van het onderhoud:
 
 👉 Zie de complete **[QUESTIONS_MATRIX.md](file:///Users/dirkverstraete/Documents/secapp/QUESTIONS_MATRIX.md)** voor het volledige overzicht.
 
@@ -104,9 +107,13 @@ De array `items` moet in de **exact correcte chronologische volgorde** worden ge
     "Stap 1 (Eerst)",
     "Stap 2 (Midden)",
     "Stap 3 (Laatst)"
-  ]
+  ],
+  "uitleg": "Optioneel: wordt getoond na beantwoorden en bij time-out."
 }
 ```
+
+#### 3. Meerkeuze & Bronnenonderzoek
+Voeg waar mogelijk een `uitleg` toe voor rijkere feedback. Detective vereist `uitleg`; overige types niet.
 
 ### C. Validatie Uitvoeren
 Voer na elke wijziging in de JSON-bestanden de Python-validator uit in de terminal:

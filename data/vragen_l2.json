@@ -366,5 +366,58 @@
     ],
     "correct": 1,
     "uitleg": "Een Initialization Vector (IV) moet onvoorspelbaar en uniek zijn voor elk encryptieverzoek. Door 'Buffer.alloc(16, 0)' te gebruiken, wordt de IV statisch (altijd 16 nullen). Hierdoor verliest CBC-modus zijn bescherming tegen replay-aanvallen en patronen-analyse. Gebruik 'crypto.randomBytes(16)' om een veilige IV te genereren."
+  },
+  {
+    "id": "Q-SEC-L2-03c",
+    "doelId": "SEC-L2-03",
+    "type": "detective",
+    "vraag": "Klik op de regel in dit React-component die een XSS-kwetsbaarheid introduceert:",
+    "text": "function CommentCard({ comment }) {\n  const author = escapeHtml(comment.author);\n  return (\n    <div className=\"card\">\n      <span>{author}</span>\n      [<div dangerouslySetInnerHTML={{ __html: comment.body }} />]\n    </div>\n  );\n}",
+    "correct": [
+      "<div dangerouslySetInnerHTML={{ __html: comment.body }} />"
+    ],
+    "uitleg": "dangerouslySetInnerHTML injecteert HTML letterlijk in de DOM zonder escaping. Als comment.body door een aanvaller is beïnvloed (bijv. via opgeslagen XSS), wordt een kwaadaardig script uitgevoerd. Gebruik {comment.body} voor platte tekst of saniteer eerst met DOMPurify."
+  },
+  {
+    "id": "Q-SEC-L2-08c",
+    "doelId": "SEC-L2-08",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen voor een veilige migratie van Python pickle-serialisatie naar JSON in de juiste volgorde:",
+    "items": [
+      "Inventariseer alle plekken in de codebase waar pickle.loads() of pickle.dumps() wordt gebruikt.",
+      "Vervang pickle door json.loads() / json.dumps() en beperk datatypes tot eenvoudige primitieven.",
+      "Voeg invoervalidatie toe die het JSON-schema controleert vóór deserialisatie.",
+      "Verwijder pickle als dependency en voer regressietests uit om de werking te bevestigen."
+    ],
+    "uitleg": "Pickle kan bij deserialisatie willekeurige Python-code uitvoeren — het is inherent onveilig voor extern ontvangen data. JSON is declaratief en bevat geen uitvoerbare instructies, mits de invoer schema-gevalideerd is."
+  },
+  {
+    "id": "Q-SEC-L2-09c",
+    "doelId": "SEC-L2-09",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen voor een correcte CSRF-tokenvalidatie op een formulierverzoek in de juiste volgorde:",
+    "items": [
+      "Genereer bij sessiestart een cryptografisch willekeurig CSRF-token (CSPRNG) en sla het op in de sessie.",
+      "Voeg het token als verborgen veld toe aan elk HTML-formulier dat een state-wijziging uitvoert.",
+      "Lees bij binnenkomst van het POST-verzoek het token uit de formulierdata.",
+      "Vergelijk het ontvangen token in constante tijd met het sessietoken en wijs het verzoek af bij mismatch."
+    ],
+    "uitleg": "CSRF-tokens werken doordat een externe aanvaller de tokenwaarde niet kan raden of uitlezen (Same-Origin Policy). Constante-tijd vergelijking voorkomt timing-aanvallen op de check zelf."
+  },
+  {
+    "id": "Q-SEC-L2-10c",
+    "doelId": "SEC-L2-10",
+    "type": "bronnenonderzoek",
+    "bron_type": "code",
+    "bron_content": "// Node.js Express route\napp.get('/report', (req, res) => {\n  const filename = req.query.file;\n  exec(`cat reports/${filename}`, (err, stdout) => {\n    res.send(stdout);\n  });\n});",
+    "vraag": "Analyseer deze Express-route. Welke combinatie van kwetsbaarheden maakt dit eindpunt gevaarlijk?",
+    "opties": [
+      "Alleen een Path Traversal kwetsbaarheid via de filename-parameter.",
+      "Zowel Command Injection (exec met een shell-string) als Path Traversal (filename niet gevalideerd) — een aanvaller kan via filename='../../etc/passwd; rm -rf /' bestanden lezen én commando's uitvoeren.",
+      "Alleen een Denial of Service risico doordat cat te veel output kan produceren.",
+      "Een XSS-kwetsbaarheid doordat stdout direct naar res.send() gaat."
+    ],
+    "correct": 1,
+    "uitleg": "exec() voert de volledige string in een shell uit, waardoor shell-metacharacters (;, &&, |) als commando-scheidingstekens worden geïnterpreteerd. Gebruik child_process.execFile() met een argument-array én valideer de filename-parameter."
   }
 ]

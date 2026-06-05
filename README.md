@@ -23,7 +23,7 @@ Het project bestaat uit de volgende kerncomponenten:
     *   `vragen_l1.json`, `_l2.json`, `_l3.json` en `_llm.json` (quizvragen per niveau).
 *   **`validate_schema.py`** – Het Python-validatiescript dat de referentiële integriteit en schema-eisen van de 8 JSON-bestanden controleert.
 *   **`ARCHITECTURE.md`** – Technische documentatie van de architectuur en de specifieke richtlijnen voor database-uitbreidingen.
-*   **`QUESTIONS_MATRIX.md`** – Een handig, up-to-date tabeloverzicht van alle 104 actieve vragen in de database gekoppeld aan hun specifieke leerdoelen.
+*   **`QUESTIONS_MATRIX.md`** – Een handig, up-to-date tabeloverzicht van alle 118 actieve vragen in de database gekoppeld aan hun specifieke leerdoelen.
 *   **`REQUIREMENTS.md`** – De functionele en niet-functionele vereisten van de SecApp applicatie.
 
 ---

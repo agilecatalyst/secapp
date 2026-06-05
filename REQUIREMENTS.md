@@ -27,20 +27,42 @@ De training is opgedeeld in drie moeilijkheidsgraden om developers stapsgewijs t
 
 ## 2. Interactieve Vraagtypes (De Spelelementen)
 
-Om het leerproces dynamisch te maken, kent de applicatie drie typen interactieve uitdagingen:
+Om het leerproces dynamisch te maken, kent de applicatie **vier** interactieve vraagtypes. De JSON-waarde in `type` staat tussen haakjes.
 
-### Type A: De Code Auditor (Bug Hunt)
-*   **Gameplay:** De speler krijgt een kwetsbaar code-fragment te zien.
-*   **Interactie:** De speler moet met de muis **klikken op de specifieke regel(s) of woorden** in de code die de kwetsbaarheid veroorzaken (bijv. de regel waar een query-string direct aan elkaar wordt geplakt met gebruikersinvoer).
+### Type 1: Meerkeuze (`meerkeuze`)
+*   **Gameplay:** Standaard theorietest met vier antwoordopties.
+*   **Interactie:** De speler kiest één antwoord.
+*   **Doel:** Fundamentele concepten en definities toetsen (OWASP Top 10, ASVS, Proactive Controls).
+*   **JSON-velden:** `opties` (array), `correct` (index), optioneel `uitleg`.
+
+### Type 2: Bronnenonderzoek (`bronnenonderzoek`)
+*   **Gameplay:** De speler analyseert een bronartefact (HTTP-header, logfragment, configuratie, token-payload).
+*   **Interactie:** Meerkeuze naast het bronmateriaal — identificeer de misconfiguratie of het risico.
+*   **Doel:** Realistische auditvaardigheden (headers, JWT, SAML, OAuth-flows, CSP).
+*   **JSON-velden:** `bron_type`, `bron_content`, `opties`, `correct`, optioneel `uitleg`.
+
+### Type 3: Code Auditor / Detective (`detective`)
+*   **Gameplay:** De speler krijgt een code-fragment in een editor-achtige weergave.
+*   **Interactie:** Klik op de regel met de kwetsbaarheid (gemarkeerd met `[...]` in de JSON `text`).
 *   **Doel:** Ontwikkelen van een "security-oog" tijdens code reviews.
+*   **JSON-velden:** `text`, `correct` (array van strings), `uitleg` (verplicht).
 
-### Type B: De Mitigatie-Puzzel (Code Fix)
-*   **Gameplay:** Een kwetsbaar code-patroon wordt getoond. De speler krijgt een aantal mogelijke patches (code-fragmenten) voorgelegd.
-*   **Interactie:** De speler selecteert de meest veilige en correcte OWASP-remediatie (bijv. het kiezen van `bcrypt.hash()` met de juiste salt-rounds of het correct ontsnappen van HTML-output).
+### Type 4: Tijdlijn (`tijdlijn`)
+*   **Gameplay:** De speler ordent stappen in de juiste chronologische volgorde.
+*   **Interactie:** Slepen of pijltjes (▲/▼), gevolgd door bevestigen.
+*   **Doel:** Procesmatig inzicht (incident response, sleutelrotatie, OAuth PKCE, mitigatieketens).
+*   **JSON-velden:** `items` (array in correcte volgorde; de engine shuffelt bij weergave), optioneel `uitleg`.
 
-### Type C: De Design Detective (Threat Modeling)
-*   **Gameplay:** De speler leest een scenario over een applicatie-architectuur of data-flow (bijv. *"Een mobiele app praat met een REST-API en stuurt het JWT-token mee in de URL query parameter..."*).
-*   **Interactie:** De speler identificeert de specifieke ontwerpfout, koppelt deze aan een ASVS-eis, en selecteert de juiste architecturale oplossing.
+### Feedback via `uitleg`
+Elke vraag **kan** een optioneel `uitleg`-veld bevatten. De renderers tonen dit bij correct én incorrect antwoord (en bij time-out). Ontbreekt `uitleg`, dan wordt een generieke fallback getoond. Detective-vragen vereisen `uitleg` (schema-validatie).
+
+> **Historische nota:** Eerdere versies van dit document verwezen naar drie conceptuele types (Mitigatie-Puzzel, Design Detective). Die zijn in de huidige implementatie verwerkt in de vier types hierboven — mitigatie-keuzes vallen onder `meerkeuze`/`bronnenonderzoek`, threat-modeling onder `bronnenonderzoek` en `tijdlijn`.
+
+---
+
+## 2b. Leertrajecten
+
+Naast de drie AppSec-niveaus (L1/L2/L3) bestaat een apart **LLM Security**-traject (`path: llm`) met vragen gekoppeld aan `leerdoelen_llm.json`. Dit traject heeft geen aparte niveau-selector in de UI; alle LLM-vragen worden gebruikt.
 
 ---
 
@@ -59,6 +81,7 @@ $$\text{Score} = (\text{Basis-punten} \times \text{Niveau-Multiplier}) + \text{T
     *   Elke vraag heeft een limiet van 30 seconden.
     *   Bij een correct antwoord binnen $t$ seconden krijgt de speler:
         $$\text{Tijdsbonus} = \max\left(0, (30 - t) \times 10\right)$$
+*   **Niveau-Multiplier (LLM-traject):** `LLM` = $1.2\times$ (vast, ongeacht subniveau in de data).
 *   **Leaderboard:** De top 10 scores worden lokaal in de browser opgeslagen, samen met behaalde titels (bijv. *"Injection Slayer"* voor foutloze SQL-invoertests of *"Threat Modeler"* voor L3-succes).
 
 ---

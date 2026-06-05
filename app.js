@@ -413,7 +413,7 @@ function handleTimeout() {
     if (q.type === 'meerkeuze' || q.type === 'bronnenonderzoek') {
         const correctBtn = document.querySelectorAll('.btn-option')[q.correct];
         if (correctBtn) correctBtn.classList.add('correct-answer');
-        correctDesc = `Het juiste antwoord was: <strong>${escapeHtml(q.opties[q.correct])}</strong>.`;
+        correctDesc = feedbackExplanation(q, `Het juiste antwoord was: <strong>${escapeHtml(q.opties[q.correct])}</strong>.`);
     } else if (q.type === 'detective') {
         const lines = document.querySelectorAll('.code-line');
         lines.forEach(line => {
@@ -421,10 +421,10 @@ function handleTimeout() {
                 line.classList.add('reveal-correct');
             }
         });
-        correctDesc = q.uitleg;
+        correctDesc = feedbackExplanation(q, 'De kwetsbare regel is gemarkeerd.');
     } else if (q.type === 'tijdlijn') {
-        correctDesc = `De juiste chronologische stappen zijn:<br><ol style="margin-left: 1.5rem; margin-top: 0.5rem;">` + 
-            q.items.map(it => `<li>${escapeHtml(it)}</li>`).join('') + `</ol>`;
+        const orderedList = q.items.map(it => `<li>${escapeHtml(it)}</li>`).join('');
+        correctDesc = feedbackExplanation(q, `De juiste chronologische stappen zijn:<br><ol style="margin-left: 1.5rem; margin-top: 0.5rem;">${orderedList}</ol>`);
     }
 
     showFeedback(false, 0, `De tijd is verstreken! ${correctDesc}`);

@@ -49,7 +49,19 @@
       "Wachtwoorden moeten zo kort mogelijk gehouden worden voor snellere invoer.",
       "Alleen de minst ervaren ontwikkelaars hoeven hun code te laten reviewen."
     ],
-    "correct": 1
+    "correct": 1,
+    "uitleg": "Least Privilege betekent dat accounts en processen alleen de rechten krijgen die strikt nodig zijn voor hun taak — niet meer. Brede admin-rechten 'voor het gemak' vergroten de impact van elke compromittering."
+  },
+  {
+    "id": "Q-SEC-L1-04b",
+    "doelId": "SEC-L1-04",
+    "type": "detective",
+    "vraag": "Klik op de regel die het Principe van de Minste Privilege schendt:",
+    "text": "def provision_service_account():\n    account = ServiceAccount(name=\"report-worker\")\n    [account.grant_role(\"administrator\")]\n    vault.store(account)\n    return account",
+    "correct": [
+      "account.grant_role(\"administrator\")"
+    ],
+    "uitleg": "Een service-account dat alleen rapporten genereert heeft geen administrator-rechten nodig. Het toekennen van brede privileges schendt Least Privilege en vergroot de schade bij een compromittering van dit account."
   },
   {
     "id": "Q-SEC-L1-05",
@@ -251,33 +263,32 @@
       "Minimize Attack Surface",
       "Secure Defaults"
     ],
-    "correct": 0
+    "correct": 0,
+    "uitleg": "Fail Securely betekent dat bij een fout of crash het systeem in een veilige toestand belandt — bijvoorbeeld toegang weigeren in plaats van onbedoeld openstellen."
   },
   {
     "id": "Q-SEC-L1-11b",
     "doelId": "SEC-L1-11",
-    "type": "meerkeuze",
-    "vraag": "Wat is het primaire doel van het principe 'Minimize Attack Surface' (Aanvalsoppervlak minimaliseren)?",
-    "opties": [
-      "Het aantal actieve gebruikers binnen de applicatie beperken.",
-      "Het aantal mogelijke toegangspunten en openstaande functionaliteiten voor een potentiële aanval zo klein mogelijk houden.",
-      "Het fysiek verkleinen van de serverlocatie tegen fysieke inbraak.",
-      "Het minimaliseren van de hoeveelheid netwerkverkeer die de firewall mag doorlaten."
+    "type": "detective",
+    "vraag": "Klik op de regel die het 'Minimize Attack Surface' principe schendt door een onnodig blootgesteld debug-endpoint toe te voegen:",
+    "text": "const express = require('express');\nconst app = express();\napp.use('/api', apiRouter);\n[app.use('/debug', debugRouter);]\napp.listen(3000);",
+    "correct": [
+      "app.use('/debug', debugRouter);"
     ],
-    "correct": 1
+    "uitleg": "Een publiek bereikbaar /debug endpoint vergroot het aanvalsoppervlak onnodig. Debug-routes horen niet in productie of moeten strikt intern en geauthenticeerd zijn."
   },
   {
     "id": "Q-SEC-L1-11c",
     "doelId": "SEC-L1-11",
-    "type": "meerkeuze",
-    "vraag": "Wat beschrijft het principe van 'Defense in Depth' (Verdediging in de diepte) in een software-architectuur?",
-    "opties": [
-      "Het encrypten van data in de database met meerdere cryptografische sleutels.",
-      "Het hanteren van meerdere, onafhankelijke beveiligingslagen zodat het falen van één laag niet direct leidt tot een inbreuk.",
-      "Het beperken van de toegang tot de code repository tot uitsluitend senior ontwikkelaars.",
-      "Het uitsluitend vertrouwen op een extreem sterke netwerkfirewall."
+    "type": "tijdlijn",
+    "vraag": "Zet de beveiligingslagen van 'Defense in Depth' in logische volgorde, van buiten (eerste verdediging) naar binnen (laatste verdediging):",
+    "items": [
+      "Netwerkperimeter en inputvalidatie aan de grens (firewall, WAF, schema-validatie)",
+      "Authenticatie: bevestig wie de gebruiker of service is",
+      "Autorisatie: controleer of de geïdentificeerde entiteit deze actie mag uitvoeren",
+      "Logging, monitoring en incidentrespons om inbreuken te detecteren en te beperken"
     ],
-    "correct": 1
+    "uitleg": "Defense in Depth bouwt meerdere onafhankelijke lagen op. Falen van één laag (bijv. een ontbrekende auth-check) mag niet meteen tot volledige compromittering leiden dankzij de volgende lagen."
   },
   {
     "id": "Q-SEC-L1-11d",
@@ -290,6 +301,7 @@
       "Het standaard toestaan van anonieme toegang om de gebruikersregistratie zo drempelloos mogelijk te maken.",
       "Het tonen van volledige programmeer-stack traces op de foutpagina van een productie-applicatie."
     ],
-    "correct": 0
+    "correct": 0,
+    "uitleg": "Secure Defaults betekent dat een systeem standaard restrictief is — endpoints zijn geblokkeerd tenzij expliciet opengezet. Dat voorkomt dat ontwikkelaars per ongeluk onbeveiligde paden achterlaten."
   }
 ]

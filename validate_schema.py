@@ -149,7 +149,7 @@ for index, vraag in enumerate(vragen_data):
     # Check doelId
     doel_id = vraag.get('doelId')
     if not doel_id or doel_id not in doel_ids:
-        print(f"{prefix} ERROR: Gekoppeld doelId '{doel_id}' bestaat niet in leerdoelen_security.json.")
+        print(f"{prefix} ERROR: Gekoppeld doelId '{doel_id}' bestaat niet in de leerdoelen-databases.")
         error_count += 1
 
     # Check type

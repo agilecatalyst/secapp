@@ -62,7 +62,22 @@
       "Configureer de applicatie zodat deze de nieuwe sleutel gebruikt voor het versleutelen van nieuwe data, maar de oude sleutel behoudt voor ontcijfering.",
       "Ontcijfer stapsgewijs de bestaande historische data met de oude sleutel en herversleutel deze met de nieuwe sleutel.",
       "Trek de oude sleutel definitief in (deprecate & destroy) zodra alle data succesvol is herversleuteld."
-    ]
+    ],
+    "uitleg": "ASVS-conforme sleutelrotatie vereist een gefaseerde overgang: eerst nieuwe sleutel genereren, dan dual-key decrypt/encrypt, daarna migratie van historische data, en pas daarna vernietiging van de oude sleutel."
+  },
+  {
+    "id": "Q-SEC-L3-05b",
+    "doelId": "SEC-L3-05",
+    "type": "meerkeuze",
+    "vraag": "Waarom mag een oude cryptografische sleutel pas worden vernietigd nadat alle historische data is herversleuteld?",
+    "opties": [
+      "Omdat de oude sleutel anders automatisch op GitHub wordt gepubliceerd.",
+      "Omdat data die nog met de oude sleutel is versleuteld onleesbaar wordt zodra de oude sleutel ontbreekt — dit leidt tot permanent dataverlies.",
+      "Omdat TLS-certificaten anders ongeldig worden voor alle clients.",
+      "Omdat de nieuwe sleutel alleen werkt op data die na middernacht is aangemaakt."
+    ],
+    "correct": 1,
+    "uitleg": "Tijdens rotatie decrypteer je bestaande data met de oude sleutel en herversleutel je met de nieuwe. Vernietig de oude sleutel pas wanneer geen enkel ciphertext meer van die sleutel afhankelijk is."
   },
   {
     "id": "Q-SEC-L3-06",
@@ -352,5 +367,60 @@
       "Voer een peer review en threat modeling sessie uit op het integratie-ontwerp van de applicatie.",
       "Laat een onafhankelijke penetratietest of code audit uitvoeren om de daadwerkelijke cryptografische implementatie te verifiëren."
     ]
+  },
+  {
+    "id": "Q-SEC-L3-06c",
+    "doelId": "SEC-L3-06",
+    "type": "tijdlijn",
+    "vraag": "Zet de stappen voor het opbouwen van een effectieve Content Security Policy (CSP) voor een nieuwe webapplicatie in de juiste volgorde:",
+    "items": [
+      "Start met een maximaal restrictieve basispolicy: default-src 'none'; script-src 'self'; style-src 'self'.",
+      "Activeer rapportagemodus (Content-Security-Policy-Report-Only + report-uri) om schendingen te loggen zonder te blokkeren.",
+      "Analyseer de schendingsrapporten en voeg uitsluitend de minimaal benodigde uitzonderingen toe.",
+      "Activeer de policy in afdwingende modus en verwijder 'unsafe-inline' en 'unsafe-eval' volledig."
+    ],
+    "uitleg": "Een CSP bouw je van restrictief naar permissief, nooit andersom. Door eerst in rapportagemodus te draaien, zie je welke bronnen werkelijk nodig zijn zonder de applicatie te breken."
+  },
+  {
+    "id": "Q-SEC-L3-08c",
+    "doelId": "SEC-L3-08",
+    "type": "meerkeuze",
+    "vraag": "In welke fase van het NIST Incident Response-proces worden getroffen systemen geïsoleerd en kwaadaardige processen beëindigd?",
+    "opties": [
+      "Preparation — in deze fase worden tools en processen voorbereid op toekomstige incidenten.",
+      "Detection & Analysis — in deze fase wordt bepaald of een gebeurtenis daadwerkelijk een incident is.",
+      "Containment, Eradication & Recovery — in deze fase worden systemen geïsoleerd, malware verwijderd en diensten hersteld.",
+      "Post-Incident Activity — in deze fase worden lessen getrokken en het response-plan bijgewerkt."
+    ],
+    "correct": 2,
+    "uitleg": "Containment stopt de verspreiding van een incident. Eradication verwijdert de oorzaak. Recovery herstelt systemen in een veilige staat. Deze drie stappen vormen één gecombineerde fase in het NIST SP 800-61 model."
+  },
+  {
+    "id": "Q-SEC-L3-09c",
+    "doelId": "SEC-L3-09",
+    "type": "meerkeuze",
+    "vraag": "Welke technische maatregel beschermt een SAML Service Provider primair tegen een Replay Attack waarbij een onderschepte, geldig gesigneerde Assertion opnieuw wordt ingediend?",
+    "opties": [
+      "Het versleutelen van de volledige SAML Assertion met AES-256.",
+      "Het controleren van de NotOnOrAfter-tijdstempel én het bijhouden van een cache van gebruikte Assertion IDs om hergebruik te blokkeren.",
+      "Het vereisen van een minimale sleutellengte van 4096-bit voor het RSA-certificaat.",
+      "Het uitschakelen van IdP-initieerde SSO en uitsluitend SP-initieerde flows toestaan."
+    ],
+    "correct": 1,
+    "uitleg": "Een korte geldigheidsperiode (NotOnOrAfter) beperkt het aanvalsvenster. Samen met een Assertion-ID-cache die eenmalig gebruik afdwingt, is replay volledig geblokkeerd — ook als een aanvaller de Assertion binnen de geldigheidstijd opnieuw indient."
+  },
+  {
+    "id": "Q-SEC-L3-10c",
+    "doelId": "SEC-L3-10",
+    "type": "meerkeuze",
+    "vraag": "Een microservice logt alle inkomende API-requests inclusief de volledige request-body naar een centraal SIEM. Welke STRIDE-categorie beschrijft het risico als de request-body wachtwoorden of tokens bevat?",
+    "opties": [
+      "Spoofing — een aanvaller kan de identiteit van de service vervalsen via de logs.",
+      "Tampering — de logbestanden kunnen achteraf worden gemanipuleerd.",
+      "Information Disclosure — gevoelige data (credentials, tokens) lekt via de loginfrastructuur naar onbedoelde partijen.",
+      "Elevation of Privilege — de logging-service krijgt meer rechten dan toegestaan."
+    ],
+    "correct": 2,
+    "uitleg": "Information Disclosure in STRIDE dekt alle scenario's waarbij data bij onbedoelde partijen terechtkomt. Logs zijn een klassieke exfiltratievector voor credentials. Scrub gevoelige velden vóór het doorzenden naar een SIEM."
   }
 ]
